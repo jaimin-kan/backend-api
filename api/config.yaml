@@ -1,0 +1,57 @@
+template:
+  type: M84V1
+  rotate: 0 # Available options: 0, 90, 180, 270 CW
+  ignore_laser_marks: False # Set to true to ignore laser marks in the fiducial detection
+  settings:
+    M84V1:
+      folder: "m84_v1"
+      dpi: [5080, 5080]
+    L25V3:
+      folder: "l25_v3"
+      A: [4700.0,5200.0]
+      B: [4700.0,9200.0]
+      C: [4700.0,12600.0]
+      D: [300.0,5200.0]
+      E: [300.0,9200.0]
+      F: [300.0,12600.0]
+      dpi: [5080, 5080]
+    L25V2:
+      folder: "l25_v2"
+      A: [4700.0,5600.0]
+      B: [4700.0,9600.0]
+      C: [4700.0,13000.0]
+      D: [300.0,5600.0]
+      E: [300.0,9600.0]
+      F: [300.0,13000.0]
+      dpi: [5080, 5080]
+    M1H:
+      folder: "m1h"
+      A: [4700,5500]
+      B: [4700,9500]
+      C: [300,9500]
+      D: [300 ,12900]
+      dpi: [5080, 5080]
+    M1L:
+      folder: "m1l"
+      A: [1343.5,1558.5]
+      B: [1343.5,2693.5]
+      C: [95.5,2693.5]
+      D: [95.5,3657.5]
+      dpi: [1441.1400001,1441.1400001]
+fiducials:
+  manual: False # Set to true to manually select fiducials on the slide scan
+  manual_points: # If manual is true, set the points here in the order: # orient template so text is readable-> fiducials order-> first divide into two groups top and bottom, then order each by left to right and then top to bottom
+    A: [356,667]
+    B: [5025,726]
+    C: [8992,776]
+    D: [317,5799]
+    E: [4985,5859]
+    F: [8952,5911]
+  skip_reference_fid_detection: True # Set to true to skip fiducial detection on the reference slide
+image_settings:
+  base_height: 6000 # The height of the resized slide to work with
+  scan_types_to_process: ["H&E","unstained"] # List of scan types to process, currently supports "H&E" and "unstained"
+api:
+  host: "0.0.0.0" #usually leave as is, change only if you need to bind to a specific interface
+  port: 5001
+  

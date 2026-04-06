@@ -1,0 +1,1921 @@
+# Full disassembly of: json2marks\converters\phi2geojson.py
+
+# MODULE: json2marks\converters\phi2geojson.py
+# Locals: ()
+# Constants: [0, ('annotations',), None, ('Any', 'Dict', 'List', 'Optional', 'Tuple'), ('logger',), '%(levelname)s | %(message)s', 'List[List[float]]', ('coords', 'return'), '_close_ring', 'Any', 'Tuple[float, float]', ('path_item', 'return'), '_path_point_deltas', 'Dict[str, Any]', ('exterior', 'return'), '_path_to_points', 64, ('n',), 'int', ('ellipse', 'n', 'return'), '_ellipse_to_ring', 'Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]', ('annotation', 'return'), '_iter_regions_and_ellipses', ('source_json', 'return'), 'standard_to_geojson', 'str', 'Optional[str]', ('input_path', 'output_path', 'return'), 'phi_to_geojson', (None,)]
+# Names: ('__future__', 'annotations', 'json', 'math', 'os', 'typing', 'Any', 'Dict', 'List', 'Optional', 'Tuple', 'loguru', 'logger', 'Exception', 'logging', 'getLogger', '__name__', 'handlers', 'StreamHandler', '_handler', 'setFormatter', 'Formatter', 'addHandler', 'setLevel', 'INFO', '_close_ring', '_path_point_deltas', '_path_to_points', '_ellipse_to_ring', '_iter_regions_and_ellipses', 'standard_to_geojson', 'phi_to_geojson')
+
+ 10           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (('annotations',))
+              4 IMPORT_NAME              0 (__future__)
+              6 IMPORT_FROM              1 (annotations)
+              8 STORE_NAME               1 (annotations)
+             10 POP_TOP
+
+ 12          12 LOAD_CONST               0 (0)
+             14 LOAD_CONST               2 (None)
+             16 IMPORT_NAME              2 (json)
+             18 STORE_NAME               2 (json)
+
+ 13          20 LOAD_CONST               0 (0)
+             22 LOAD_CONST               2 (None)
+             24 IMPORT_NAME              3 (math)
+             26 STORE_NAME               3 (math)
+
+ 14          28 LOAD_CONST               0 (0)
+             30 LOAD_CONST               2 (None)
+             32 IMPORT_NAME              4 (os)
+             34 STORE_NAME               4 (os)
+
+ 15          36 LOAD_CONST               0 (0)
+             38 LOAD_CONST               3 (('Any', 'Dict', 'List', 'Optional', 'Tuple'))
+             40 IMPORT_NAME              5 (typing)
+             42 IMPORT_FROM              6 (Any)
+             44 STORE_NAME               6 (Any)
+             46 IMPORT_FROM              7 (Dict)
+             48 STORE_NAME               7 (Dict)
+             50 IMPORT_FROM              8 (List)
+             52 STORE_NAME               8 (List)
+             54 IMPORT_FROM              9 (Optional)
+             56 STORE_NAME               9 (Optional)
+             58 IMPORT_FROM             10 (Tuple)
+             60 STORE_NAME              10 (Tuple)
+             62 POP_TOP
+
+ 17          64 SETUP_FINALLY           16 (to 82)
+
+ 18          66 LOAD_CONST               0 (0)
+             68 LOAD_CONST               4 (('logger',))
+             70 IMPORT_NAME             11 (loguru)
+             72 IMPORT_FROM             12 (logger)
+             74 STORE_NAME              12 (logger)
+             76 POP_TOP
+             78 POP_BLOCK
+             80 JUMP_FORWARD            88 (to 170)
+
+ 19     >>   82 DUP_TOP
+             84 LOAD_NAME               13 (Exception)
+             86 JUMP_IF_NOT_EXC_MATCH   168
+             88 POP_TOP
+             90 POP_TOP
+             92 POP_TOP
+
+ 20          94 LOAD_CONST               0 (0)
+             96 LOAD_CONST               2 (None)
+             98 IMPORT_NAME             14 (logging)
+            100 STORE_NAME              14 (logging)
+
+ 22         102 LOAD_NAME               14 (logging)
+            104 LOAD_METHOD             15 (getLogger)
+            106 LOAD_NAME               16 (__name__)
+            108 CALL_METHOD              1
+            110 STORE_NAME              12 (logger)
+
+ 23         112 LOAD_NAME               12 (logger)
+            114 LOAD_ATTR               17 (handlers)
+            116 POP_JUMP_IF_TRUE       152
+
+ 24         118 LOAD_NAME               14 (logging)
+            120 LOAD_METHOD             18 (StreamHandler)
+            122 CALL_METHOD              0
+            124 STORE_NAME              19 (_handler)
+
+ 25         126 LOAD_NAME               19 (_handler)
+            128 LOAD_METHOD             20 (setFormatter)
+            130 LOAD_NAME               14 (logging)
+            132 LOAD_METHOD             21 (Formatter)
+            134 LOAD_CONST               5 ('%(levelname)s | %(message)s')
+            136 CALL_METHOD              1
+            138 CALL_METHOD              1
+            140 POP_TOP
+
+ 26         142 LOAD_NAME               12 (logger)
+            144 LOAD_METHOD             22 (addHandler)
+            146 LOAD_NAME               19 (_handler)
+            148 CALL_METHOD              1
+            150 POP_TOP
+
+ 27     >>  152 LOAD_NAME               12 (logger)
+            154 LOAD_METHOD             23 (setLevel)
+            156 LOAD_NAME               14 (logging)
+            158 LOAD_ATTR               24 (INFO)
+            160 CALL_METHOD              1
+            162 POP_TOP
+            164 POP_EXCEPT
+            166 JUMP_FORWARD             2 (to 170)
+        >>  168 RERAISE
+
+ 30     >>  170 LOAD_CONST               6 ('List[List[float]]')
+            172 LOAD_CONST               6 ('List[List[float]]')
+            174 LOAD_CONST               7 (('coords', 'return'))
+            176 BUILD_CONST_KEY_MAP      2
+            178 LOAD_CONST               8 (<code object _close_ring at 0x0000016F95EFB500, file "json2marks\converters\phi2geojson.py", line 30>)
+            180 LOAD_CONST               9 ('_close_ring')
+            182 MAKE_FUNCTION            4 (annotations)
+            184 STORE_NAME              25 (_close_ring)
+
+ 38         186 LOAD_CONST              10 ('Any')
+            188 LOAD_CONST              11 ('Tuple[float, float]')
+            190 LOAD_CONST              12 (('path_item', 'return'))
+            192 BUILD_CONST_KEY_MAP      2
+            194 LOAD_CONST              13 (<code object _path_point_deltas at 0x0000016F95EEE660, file "json2marks\converters\phi2geojson.py", line 38>)
+            196 LOAD_CONST              14 ('_path_point_deltas')
+            198 MAKE_FUNCTION            4 (annotations)
+            200 STORE_NAME              26 (_path_point_deltas)
+
+ 51         202 LOAD_CONST              15 ('Dict[str, Any]')
+            204 LOAD_CONST               6 ('List[List[float]]')
+            206 LOAD_CONST              16 (('exterior', 'return'))
+            208 BUILD_CONST_KEY_MAP      2
+            210 LOAD_CONST              17 (<code object _path_to_points at 0x0000016F95EEE7C0, file "json2marks\converters\phi2geojson.py", line 51>)
+            212 LOAD_CONST              18 ('_path_to_points')
+            214 MAKE_FUNCTION            4 (annotations)
+            216 STORE_NAME              27 (_path_to_points)
+
+ 69         218 LOAD_CONST              19 (64)
+            220 LOAD_CONST              20 (('n',))
+            222 BUILD_CONST_KEY_MAP      1
+            224 LOAD_CONST              15 ('Dict[str, Any]')
+            226 LOAD_CONST              21 ('int')
+            228 LOAD_CONST               6 ('List[List[float]]')
+            230 LOAD_CONST              22 (('ellipse', 'n', 'return'))
+            232 BUILD_CONST_KEY_MAP      3
+            234 LOAD_CONST              23 (<code object _ellipse_to_ring at 0x0000016F95EEEC90, file "json2marks\converters\phi2geojson.py", line 69>)
+            236 LOAD_CONST              24 ('_ellipse_to_ring')
+            238 MAKE_FUNCTION            6 (kwdefaults, annotations)
+            240 STORE_NAME              28 (_ellipse_to_ring)
+
+ 86         242 LOAD_CONST              15 ('Dict[str, Any]')
+            244 LOAD_CONST              25 ('Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]')
+            246 LOAD_CONST              26 (('annotation', 'return'))
+            248 BUILD_CONST_KEY_MAP      2
+            250 LOAD_CONST              27 (<code object _iter_regions_and_ellipses at 0x0000016F95EEE870, file "json2marks\converters\phi2geojson.py", line 86>)
+            252 LOAD_CONST              28 ('_iter_regions_and_ellipses')
+            254 MAKE_FUNCTION            4 (annotations)
+            256 STORE_NAME              29 (_iter_regions_and_ellipses)
+
+118         258 LOAD_CONST              15 ('Dict[str, Any]')
+            260 LOAD_CONST              15 ('Dict[str, Any]')
+            262 LOAD_CONST              29 (('source_json', 'return'))
+            264 BUILD_CONST_KEY_MAP      2
+            266 LOAD_CONST              30 (<code object standard_to_geojson at 0x0000016F95EEEB30, file "json2marks\converters\phi2geojson.py", line 118>)
+            268 LOAD_CONST              31 ('standard_to_geojson')
+            270 MAKE_FUNCTION            4 (annotations)
+            272 STORE_NAME              30 (standard_to_geojson)
+
+215         274 LOAD_CONST              37 ((None,))
+            276 LOAD_CONST              32 ('str')
+            278 LOAD_CONST              33 ('Optional[str]')
+            280 LOAD_CONST              32 ('str')
+            282 LOAD_CONST              34 (('input_path', 'output_path', 'return'))
+            284 BUILD_CONST_KEY_MAP      3
+            286 LOAD_CONST              35 (<code object phi_to_geojson at 0x0000016F95EEEBE0, file "json2marks\converters\phi2geojson.py", line 215>)
+            288 LOAD_CONST              36 ('phi_to_geojson')
+            290 MAKE_FUNCTION            5 (defaults, annotations)
+            292 STORE_NAME              31 (phi_to_geojson)
+            294 LOAD_CONST               2 (None)
+            296 RETURN_VALUE
+
+Disassembly of <code object _close_ring at 0x0000016F95EFB500, file "json2marks\converters\phi2geojson.py", line 30>:
+ 31           0 LOAD_FAST                0 (coords)
+              2 POP_JUMP_IF_TRUE         8
+
+ 32           4 LOAD_FAST                0 (coords)
+              6 RETURN_VALUE
+
+ 33     >>    8 LOAD_FAST                0 (coords)
+             10 LOAD_CONST               1 (0)
+             12 BINARY_SUBSCR
+             14 LOAD_FAST                0 (coords)
+             16 LOAD_CONST               2 (-1)
+             18 BINARY_SUBSCR
+             20 COMPARE_OP               3 (!=)
+             22 POP_JUMP_IF_FALSE       38
+
+ 34          24 LOAD_FAST                0 (coords)
+             26 LOAD_FAST                0 (coords)
+             28 LOAD_CONST               1 (0)
+             30 BINARY_SUBSCR
+             32 BUILD_LIST               1
+             34 BINARY_ADD
+             36 STORE_FAST               0 (coords)
+
+ 35     >>   38 LOAD_FAST                0 (coords)
+             40 RETURN_VALUE
+
+Disassembly of <code object _path_point_deltas at 0x0000016F95EEE660, file "json2marks\converters\phi2geojson.py", line 38>:
+ 40           0 LOAD_GLOBAL              0 (isinstance)
+              2 LOAD_FAST                0 (path_item)
+              4 LOAD_GLOBAL              1 (list)
+              6 LOAD_GLOBAL              2 (tuple)
+              8 BUILD_TUPLE              2
+             10 CALL_FUNCTION            2
+             12 POP_JUMP_IF_FALSE       50
+             14 LOAD_GLOBAL              3 (len)
+             16 LOAD_FAST                0 (path_item)
+             18 CALL_FUNCTION            1
+             20 LOAD_CONST               1 (2)
+             22 COMPARE_OP               5 (>=)
+             24 POP_JUMP_IF_FALSE       50
+
+ 41          26 LOAD_GLOBAL              4 (float)
+             28 LOAD_FAST                0 (path_item)
+             30 LOAD_CONST               2 (0)
+             32 BINARY_SUBSCR
+             34 CALL_FUNCTION            1
+             36 LOAD_GLOBAL              4 (float)
+             38 LOAD_FAST                0 (path_item)
+             40 LOAD_CONST               3 (1)
+             42 BINARY_SUBSCR
+             44 CALL_FUNCTION            1
+             46 BUILD_TUPLE              2
+             48 RETURN_VALUE
+
+ 42     >>   50 LOAD_GLOBAL              0 (isinstance)
+             52 LOAD_FAST                0 (path_item)
+             54 LOAD_GLOBAL              5 (dict)
+             56 CALL_FUNCTION            2
+             58 POP_JUMP_IF_FALSE      140
+
+ 43          60 LOAD_CONST               4 ('dx')
+             62 LOAD_FAST                0 (path_item)
+             64 CONTAINS_OP              0
+             66 POP_JUMP_IF_FALSE      100
+             68 LOAD_CONST               5 ('dy')
+             70 LOAD_FAST                0 (path_item)
+             72 CONTAINS_OP              0
+             74 POP_JUMP_IF_FALSE      100
+
+ 44          76 LOAD_GLOBAL              4 (float)
+             78 LOAD_FAST                0 (path_item)
+             80 LOAD_CONST               4 ('dx')
+             82 BINARY_SUBSCR
+             84 CALL_FUNCTION            1
+             86 LOAD_GLOBAL              4 (float)
+             88 LOAD_FAST                0 (path_item)
+             90 LOAD_CONST               5 ('dy')
+             92 BINARY_SUBSCR
+             94 CALL_FUNCTION            1
+             96 BUILD_TUPLE              2
+             98 RETURN_VALUE
+
+ 46     >>  100 LOAD_CONST               2 (0)
+            102 LOAD_FAST                0 (path_item)
+            104 CONTAINS_OP              0
+            106 POP_JUMP_IF_FALSE      140
+            108 LOAD_CONST               3 (1)
+            110 LOAD_FAST                0 (path_item)
+            112 CONTAINS_OP              0
+            114 POP_JUMP_IF_FALSE      140
+
+ 47         116 LOAD_GLOBAL              4 (float)
+            118 LOAD_FAST                0 (path_item)
+            120 LOAD_CONST               2 (0)
+            122 BINARY_SUBSCR
+            124 CALL_FUNCTION            1
+            126 LOAD_GLOBAL              4 (float)
+            128 LOAD_FAST                0 (path_item)
+            130 LOAD_CONST               3 (1)
+            132 BINARY_SUBSCR
+            134 CALL_FUNCTION            1
+            136 BUILD_TUPLE              2
+            138 RETURN_VALUE
+
+ 48     >>  140 LOAD_GLOBAL              6 (ValueError)
+            142 LOAD_CONST               6 ('Unsupported path item: ')
+            144 LOAD_FAST                0 (path_item)
+            146 FORMAT_VALUE             2 (repr)
+            148 BUILD_STRING             2
+            150 CALL_FUNCTION            1
+            152 RAISE_VARARGS            1
+            154 LOAD_CONST               7 (None)
+            156 RETURN_VALUE
+
+Disassembly of <code object _path_to_points at 0x0000016F95EEE7C0, file "json2marks\converters\phi2geojson.py", line 51>:
+ 52           0 LOAD_FAST                0 (exterior)
+              2 LOAD_METHOD              0 (get)
+              4 LOAD_CONST               1 ('start')
+              6 CALL_METHOD              1
+              8 JUMP_IF_TRUE_OR_POP     12
+             10 BUILD_MAP                0
+        >>   12 STORE_FAST               1 (start)
+
+ 53          14 LOAD_FAST                0 (exterior)
+             16 LOAD_METHOD              0 (get)
+             18 LOAD_CONST               2 ('path')
+             20 CALL_METHOD              1
+             22 JUMP_IF_TRUE_OR_POP     26
+             24 BUILD_LIST               0
+        >>   26 STORE_FAST               2 (path)
+
+ 55          28 LOAD_GLOBAL              1 (float)
+             30 LOAD_FAST                1 (start)
+             32 LOAD_METHOD              0 (get)
+             34 LOAD_CONST               3 ('x')
+             36 LOAD_CONST               4 (0)
+             38 CALL_METHOD              2
+             40 CALL_FUNCTION            1
+             42 STORE_FAST               3 (x)
+
+ 56          44 LOAD_GLOBAL              1 (float)
+             46 LOAD_FAST                1 (start)
+             48 LOAD_METHOD              0 (get)
+             50 LOAD_CONST               5 ('y')
+             52 LOAD_CONST               4 (0)
+             54 CALL_METHOD              2
+             56 CALL_FUNCTION            1
+             58 STORE_FAST               4 (y)
+
+ 58          60 LOAD_FAST                3 (x)
+             62 LOAD_FAST                4 (y)
+             64 BUILD_LIST               2
+             66 BUILD_LIST               1
+             68 STORE_FAST               5 (points)
+
+ 60          70 LOAD_FAST                2 (path)
+             72 GET_ITER
+        >>   74 FOR_ITER                46 (to 122)
+             76 STORE_FAST               6 (item)
+
+ 61          78 LOAD_GLOBAL              2 (_path_point_deltas)
+             80 LOAD_FAST                6 (item)
+             82 CALL_FUNCTION            1
+             84 UNPACK_SEQUENCE          2
+             86 STORE_FAST               7 (dx)
+             88 STORE_FAST               8 (dy)
+
+ 62          90 LOAD_FAST                3 (x)
+             92 LOAD_FAST                7 (dx)
+             94 INPLACE_ADD
+             96 STORE_FAST               3 (x)
+
+ 63          98 LOAD_FAST                4 (y)
+            100 LOAD_FAST                8 (dy)
+            102 INPLACE_ADD
+            104 STORE_FAST               4 (y)
+
+ 64         106 LOAD_FAST                5 (points)
+            108 LOAD_METHOD              3 (append)
+            110 LOAD_FAST                3 (x)
+            112 LOAD_FAST                4 (y)
+            114 BUILD_LIST               2
+            116 CALL_METHOD              1
+            118 POP_TOP
+            120 JUMP_ABSOLUTE           74
+
+ 66     >>  122 LOAD_FAST                5 (points)
+            124 RETURN_VALUE
+
+Disassembly of <code object _ellipse_to_ring at 0x0000016F95EEEC90, file "json2marks\converters\phi2geojson.py", line 69>:
+ 70           0 LOAD_FAST                0 (ellipse)
+              2 LOAD_METHOD              0 (get)
+              4 LOAD_CONST               1 ('center')
+              6 CALL_METHOD              1
+              8 JUMP_IF_TRUE_OR_POP     12
+             10 BUILD_MAP                0
+        >>   12 STORE_FAST               2 (center)
+
+ 71          14 LOAD_GLOBAL              1 (float)
+             16 LOAD_FAST                2 (center)
+             18 LOAD_METHOD              0 (get)
+             20 LOAD_CONST               2 ('x')
+             22 LOAD_CONST               3 (0)
+             24 CALL_METHOD              2
+             26 CALL_FUNCTION            1
+             28 STORE_FAST               3 (cx)
+
+ 72          30 LOAD_GLOBAL              1 (float)
+             32 LOAD_FAST                2 (center)
+             34 LOAD_METHOD              0 (get)
+             36 LOAD_CONST               4 ('y')
+             38 LOAD_CONST               3 (0)
+             40 CALL_METHOD              2
+             42 CALL_FUNCTION            1
+             44 STORE_FAST               4 (cy)
+
+ 73          46 LOAD_GLOBAL              1 (float)
+             48 LOAD_FAST                0 (ellipse)
+             50 LOAD_METHOD              0 (get)
+             52 LOAD_CONST               5 ('a')
+             54 LOAD_CONST               3 (0)
+             56 CALL_METHOD              2
+             58 CALL_FUNCTION            1
+             60 STORE_FAST               5 (a)
+
+ 74          62 LOAD_GLOBAL              1 (float)
+             64 LOAD_FAST                0 (ellipse)
+             66 LOAD_METHOD              0 (get)
+             68 LOAD_CONST               6 ('b')
+             70 LOAD_CONST               3 (0)
+             72 CALL_METHOD              2
+             74 CALL_FUNCTION            1
+             76 STORE_FAST               6 (b)
+
+ 76          78 LOAD_FAST                5 (a)
+             80 LOAD_CONST               3 (0)
+             82 COMPARE_OP               1 (<=)
+             84 POP_JUMP_IF_TRUE        94
+             86 LOAD_FAST                6 (b)
+             88 LOAD_CONST               3 (0)
+             90 COMPARE_OP               1 (<=)
+             92 POP_JUMP_IF_FALSE       98
+
+ 77     >>   94 BUILD_LIST               0
+             96 RETURN_VALUE
+
+ 79     >>   98 BUILD_LIST               0
+            100 STORE_FAST               7 (pts)
+
+ 80         102 LOAD_GLOBAL              2 (range)
+            104 LOAD_FAST                1 (n)
+            106 CALL_FUNCTION            1
+            108 GET_ITER
+        >>  110 FOR_ITER                64 (to 176)
+            112 STORE_FAST               8 (i)
+
+ 81         114 LOAD_CONST               7 (2.0)
+            116 LOAD_GLOBAL              3 (math)
+            118 LOAD_ATTR                4 (pi)
+            120 BINARY_MULTIPLY
+            122 LOAD_FAST                8 (i)
+            124 LOAD_FAST                1 (n)
+            126 BINARY_TRUE_DIVIDE
+            128 BINARY_MULTIPLY
+            130 STORE_FAST               9 (t)
+
+ 82         132 LOAD_FAST                7 (pts)
+            134 LOAD_METHOD              5 (append)
+            136 LOAD_FAST                3 (cx)
+            138 LOAD_FAST                5 (a)
+            140 LOAD_GLOBAL              3 (math)
+            142 LOAD_METHOD              6 (cos)
+            144 LOAD_FAST                9 (t)
+            146 CALL_METHOD              1
+            148 BINARY_MULTIPLY
+            150 BINARY_ADD
+            152 LOAD_FAST                4 (cy)
+            154 LOAD_FAST                6 (b)
+            156 LOAD_GLOBAL              3 (math)
+            158 LOAD_METHOD              7 (sin)
+            160 LOAD_FAST                9 (t)
+            162 CALL_METHOD              1
+            164 BINARY_MULTIPLY
+            166 BINARY_ADD
+            168 BUILD_LIST               2
+            170 CALL_METHOD              1
+            172 POP_TOP
+            174 JUMP_ABSOLUTE          110
+
+ 83     >>  176 LOAD_GLOBAL              8 (_close_ring)
+            178 LOAD_FAST                7 (pts)
+            180 CALL_FUNCTION            1
+            182 RETURN_VALUE
+
+Disassembly of <code object _iter_regions_and_ellipses at 0x0000016F95EEE870, file "json2marks\converters\phi2geojson.py", line 86>:
+ 88           0 BUILD_LIST               0
+              2 STORE_FAST               1 (regions)
+
+ 89           4 BUILD_LIST               0
+              6 STORE_FAST               2 (ellipses)
+
+ 91           8 LOAD_FAST                0 (annotation)
+             10 LOAD_METHOD              0 (get)
+             12 LOAD_CONST               1 ('areas')
+             14 CALL_METHOD              1
+             16 JUMP_IF_TRUE_OR_POP     20
+             18 BUILD_LIST               0
+        >>   20 STORE_FAST               3 (areas)
+
+ 92          22 LOAD_GLOBAL              1 (isinstance)
+             24 LOAD_FAST                3 (areas)
+             26 LOAD_GLOBAL              2 (dict)
+             28 CALL_FUNCTION            2
+             30 POP_JUMP_IF_FALSE       38
+
+ 93          32 LOAD_FAST                3 (areas)
+             34 BUILD_LIST               1
+             36 STORE_FAST               3 (areas)
+
+ 95     >>   38 LOAD_FAST                3 (areas)
+             40 GET_ITER
+        >>   42 FOR_ITER               162 (to 206)
+             44 STORE_FAST               4 (area)
+
+ 96          46 LOAD_GLOBAL              1 (isinstance)
+             48 LOAD_FAST                4 (area)
+             50 LOAD_GLOBAL              2 (dict)
+             52 CALL_FUNCTION            2
+             54 POP_JUMP_IF_TRUE        58
+
+ 97          56 JUMP_ABSOLUTE           42
+
+ 99     >>   58 LOAD_FAST                4 (area)
+             60 LOAD_METHOD              0 (get)
+             62 LOAD_CONST               2 ('regions')
+             64 CALL_METHOD              1
+             66 STORE_FAST               5 (r)
+
+100          68 LOAD_GLOBAL              1 (isinstance)
+             70 LOAD_FAST                5 (r)
+             72 LOAD_GLOBAL              2 (dict)
+             74 CALL_FUNCTION            2
+             76 POP_JUMP_IF_FALSE       84
+
+101          78 LOAD_FAST                5 (r)
+             80 BUILD_LIST               1
+             82 STORE_FAST               5 (r)
+
+102     >>   84 LOAD_GLOBAL              1 (isinstance)
+             86 LOAD_FAST                5 (r)
+             88 LOAD_GLOBAL              3 (list)
+             90 CALL_FUNCTION            2
+             92 POP_JUMP_IF_FALSE      138
+
+103          94 LOAD_FAST                5 (r)
+             96 GET_ITER
+        >>   98 FOR_ITER                38 (to 138)
+            100 STORE_FAST               6 (item)
+
+104         102 LOAD_GLOBAL              1 (isinstance)
+            104 LOAD_FAST                6 (item)
+            106 LOAD_GLOBAL              2 (dict)
+            108 CALL_FUNCTION            2
+            110 POP_JUMP_IF_FALSE       98
+            112 LOAD_FAST                6 (item)
+            114 LOAD_METHOD              0 (get)
+            116 LOAD_CONST               3 ('exterior')
+            118 CALL_METHOD              1
+            120 LOAD_CONST               4 (None)
+            122 IS_OP                    1
+            124 POP_JUMP_IF_FALSE       98
+
+105         126 LOAD_FAST                1 (regions)
+            128 LOAD_METHOD              4 (append)
+            130 LOAD_FAST                6 (item)
+            132 CALL_METHOD              1
+            134 POP_TOP
+            136 JUMP_ABSOLUTE           98
+
+107     >>  138 LOAD_FAST                4 (area)
+            140 LOAD_METHOD              0 (get)
+            142 LOAD_CONST               5 ('ellipses')
+            144 CALL_METHOD              1
+            146 STORE_FAST               7 (e)
+
+108         148 LOAD_GLOBAL              1 (isinstance)
+            150 LOAD_FAST                7 (e)
+            152 LOAD_GLOBAL              2 (dict)
+            154 CALL_FUNCTION            2
+            156 POP_JUMP_IF_FALSE      164
+
+109         158 LOAD_FAST                7 (e)
+            160 BUILD_LIST               1
+            162 STORE_FAST               7 (e)
+
+110     >>  164 LOAD_GLOBAL              1 (isinstance)
+            166 LOAD_FAST                7 (e)
+            168 LOAD_GLOBAL              3 (list)
+            170 CALL_FUNCTION            2
+            172 POP_JUMP_IF_FALSE       42
+
+111         174 LOAD_FAST                7 (e)
+            176 GET_ITER
+        >>  178 FOR_ITER                24 (to 204)
+            180 STORE_FAST               6 (item)
+
+112         182 LOAD_GLOBAL              1 (isinstance)
+            184 LOAD_FAST                6 (item)
+            186 LOAD_GLOBAL              2 (dict)
+            188 CALL_FUNCTION            2
+            190 POP_JUMP_IF_FALSE      178
+
+113         192 LOAD_FAST                2 (ellipses)
+            194 LOAD_METHOD              4 (append)
+            196 LOAD_FAST                6 (item)
+            198 CALL_METHOD              1
+            200 POP_TOP
+            202 JUMP_ABSOLUTE          178
+        >>  204 JUMP_ABSOLUTE           42
+
+115     >>  206 LOAD_FAST                1 (regions)
+            208 LOAD_FAST                2 (ellipses)
+            210 BUILD_TUPLE              2
+            212 RETURN_VALUE
+
+Disassembly of <code object standard_to_geojson at 0x0000016F95EEEB30, file "json2marks\converters\phi2geojson.py", line 118>:
+129           0 LOAD_FAST                0 (source_json)
+              2 LOAD_METHOD              0 (get)
+              4 LOAD_CONST               1 ('annotations')
+              6 CALL_METHOD              1
+              8 JUMP_IF_TRUE_OR_POP     12
+             10 BUILD_LIST               0
+        >>   12 STORE_FAST               1 (annotations)
+
+130          14 LOAD_GLOBAL              1 (isinstance)
+             16 LOAD_FAST                1 (annotations)
+             18 LOAD_GLOBAL              2 (list)
+             20 CALL_FUNCTION            2
+             22 POP_JUMP_IF_TRUE        32
+
+131          24 LOAD_GLOBAL              3 (TypeError)
+             26 LOAD_CONST               2 ("Expected 'annotations' to be a list")
+             28 CALL_FUNCTION            1
+             30 RAISE_VARARGS            1
+
+133     >>   32 LOAD_FAST                0 (source_json)
+             34 LOAD_METHOD              0 (get)
+             36 LOAD_CONST               3 ('size')
+             38 CALL_METHOD              1
+             40 JUMP_IF_TRUE_OR_POP     44
+             42 BUILD_MAP                0
+        >>   44 STORE_FAST               2 (size)
+
+134          46 LOAD_FAST                2 (size)
+             48 LOAD_METHOD              0 (get)
+             50 LOAD_CONST               4 ('width')
+             52 CALL_METHOD              1
+             54 STORE_FAST               3 (width)
+
+135          56 LOAD_FAST                2 (size)
+             58 LOAD_METHOD              0 (get)
+             60 LOAD_CONST               5 ('height')
+             62 CALL_METHOD              1
+             64 STORE_FAST               4 (height)
+
+136          66 LOAD_FAST                2 (size)
+             68 LOAD_METHOD              0 (get)
+             70 LOAD_CONST               6 ('scale')
+             72 CALL_METHOD              1
+             74 STORE_FAST               5 (scale)
+
+138          76 BUILD_LIST               0
+             78 STORE_FAST               6 (features)
+
+140          80 LOAD_GLOBAL              4 (enumerate)
+             82 LOAD_FAST                1 (annotations)
+             84 CALL_FUNCTION            1
+             86 GET_ITER
+        >>   88 EXTENDED_ARG             1
+             90 FOR_ITER               352 (to 444)
+             92 UNPACK_SEQUENCE          2
+             94 STORE_FAST               7 (annot_idx)
+             96 STORE_FAST               8 (annot)
+
+141          98 LOAD_GLOBAL              1 (isinstance)
+            100 LOAD_FAST                8 (annot)
+            102 LOAD_GLOBAL              5 (dict)
+            104 CALL_FUNCTION            2
+            106 POP_JUMP_IF_TRUE       110
+
+142         108 JUMP_ABSOLUTE           88
+
+144     >>  110 LOAD_FAST                8 (annot)
+            112 LOAD_METHOD              0 (get)
+            114 LOAD_CONST               7 ('layerName')
+            116 CALL_METHOD              1
+            118 STORE_FAST               9 (layer_name)
+
+145         120 LOAD_FAST                9 (layer_name)
+            122 LOAD_CONST               8 (None)
+            124 IS_OP                    0
+            126 POP_JUMP_IF_FALSE      138
+
+146         128 LOAD_FAST                8 (annot)
+            130 LOAD_METHOD              0 (get)
+            132 LOAD_CONST               9 ('layer_name')
+            134 CALL_METHOD              1
+            136 STORE_FAST               9 (layer_name)
+
+148     >>  138 LOAD_GLOBAL              6 (_iter_regions_and_ellipses)
+            140 LOAD_FAST                8 (annot)
+            142 CALL_FUNCTION            1
+            144 UNPACK_SEQUENCE          2
+            146 STORE_FAST              10 (regions)
+            148 STORE_FAST              11 (ellipses)
+
+151         150 LOAD_GLOBAL              4 (enumerate)
+            152 LOAD_FAST               10 (regions)
+            154 CALL_FUNCTION            1
+            156 GET_ITER
+        >>  158 FOR_ITER               182 (to 342)
+            160 UNPACK_SEQUENCE          2
+            162 STORE_FAST              12 (reg_idx)
+            164 STORE_FAST              13 (region)
+
+152         166 LOAD_FAST               13 (region)
+            168 LOAD_METHOD              0 (get)
+            170 LOAD_CONST              10 ('exterior')
+            172 CALL_METHOD              1
+            174 STORE_FAST              14 (exterior)
+
+153         176 LOAD_GLOBAL              1 (isinstance)
+            178 LOAD_FAST               14 (exterior)
+            180 LOAD_GLOBAL              5 (dict)
+            182 CALL_FUNCTION            2
+            184 POP_JUMP_IF_TRUE       188
+
+154         186 JUMP_ABSOLUTE          158
+
+156     >>  188 LOAD_GLOBAL              7 (_close_ring)
+            190 LOAD_GLOBAL              8 (_path_to_points)
+            192 LOAD_FAST               14 (exterior)
+            194 CALL_FUNCTION            1
+            196 CALL_FUNCTION            1
+            198 STORE_FAST              15 (outer)
+
+157         200 LOAD_GLOBAL              9 (len)
+            202 LOAD_FAST               15 (outer)
+            204 CALL_FUNCTION            1
+            206 LOAD_CONST              11 (4)
+            208 COMPARE_OP               0 (<)
+            210 POP_JUMP_IF_FALSE      214
+
+158         212 JUMP_ABSOLUTE          158
+
+160     >>  214 BUILD_LIST               0
+            216 STORE_FAST              16 (holes)
+
+161         218 LOAD_FAST               13 (region)
+            220 LOAD_METHOD              0 (get)
+            222 LOAD_CONST              12 ('holes')
+            224 CALL_METHOD              1
+            226 JUMP_IF_TRUE_OR_POP    230
+            228 BUILD_LIST               0
+        >>  230 GET_ITER
+        >>  232 FOR_ITER                48 (to 282)
+            234 STORE_FAST              17 (h)
+
+162         236 LOAD_GLOBAL              1 (isinstance)
+            238 LOAD_FAST               17 (h)
+            240 LOAD_GLOBAL              5 (dict)
+            242 CALL_FUNCTION            2
+            244 POP_JUMP_IF_FALSE      232
+
+163         246 LOAD_GLOBAL              7 (_close_ring)
+            248 LOAD_GLOBAL              8 (_path_to_points)
+            250 LOAD_FAST               17 (h)
+            252 CALL_FUNCTION            1
+            254 CALL_FUNCTION            1
+            256 STORE_FAST              18 (ring)
+
+164         258 LOAD_GLOBAL              9 (len)
+            260 LOAD_FAST               18 (ring)
+            262 CALL_FUNCTION            1
+            264 LOAD_CONST              11 (4)
+            266 COMPARE_OP               5 (>=)
+            268 POP_JUMP_IF_FALSE      232
+
+165         270 LOAD_FAST               16 (holes)
+            272 LOAD_METHOD             10 (append)
+            274 LOAD_FAST               18 (ring)
+            276 CALL_METHOD              1
+            278 POP_TOP
+            280 JUMP_ABSOLUTE          232
+
+167     >>  282 LOAD_FAST                6 (features)
+            284 LOAD_METHOD             10 (append)
+
+169         286 LOAD_CONST              13 ('Feature')
+
+170         288 LOAD_FAST                9 (layer_name)
+            290 FORMAT_VALUE             0
+            292 LOAD_CONST              14 (':')
+            294 LOAD_FAST                7 (annot_idx)
+            296 FORMAT_VALUE             0
+            298 LOAD_CONST              15 (':region:')
+            300 LOAD_FAST               12 (reg_idx)
+            302 FORMAT_VALUE             0
+            304 BUILD_STRING             5
+
+172         306 LOAD_FAST                9 (layer_name)
+
+173         308 LOAD_FAST                7 (annot_idx)
+
+174         310 LOAD_CONST              16 ('region')
+
+175         312 LOAD_CONST              17 ('phi')
+
+171         314 LOAD_CONST              18 (('layer', 'layer_index', 'kind', 'source'))
+            316 BUILD_CONST_KEY_MAP      4
+
+177         318 LOAD_CONST              19 ('Polygon')
+            320 LOAD_FAST               15 (outer)
+            322 BUILD_LIST               1
+            324 LOAD_FAST               16 (holes)
+            326 BINARY_ADD
+            328 LOAD_CONST              20 (('type', 'coordinates'))
+            330 BUILD_CONST_KEY_MAP      2
+
+168         332 LOAD_CONST              21 (('type', 'id', 'properties', 'geometry'))
+            334 BUILD_CONST_KEY_MAP      4
+
+167         336 CALL_METHOD              1
+            338 POP_TOP
+            340 JUMP_ABSOLUTE          158
+
+182     >>  342 LOAD_GLOBAL              4 (enumerate)
+            344 LOAD_FAST               11 (ellipses)
+            346 CALL_FUNCTION            1
+            348 GET_ITER
+        >>  350 FOR_ITER                90 (to 442)
+            352 UNPACK_SEQUENCE          2
+            354 STORE_FAST              19 (el_idx)
+            356 STORE_FAST              20 (el)
+
+183         358 LOAD_GLOBAL             11 (_ellipse_to_ring)
+            360 LOAD_FAST               20 (el)
+            362 CALL_FUNCTION            1
+            364 STORE_FAST              18 (ring)
+
+184         366 LOAD_GLOBAL              9 (len)
+            368 LOAD_FAST               18 (ring)
+            370 CALL_FUNCTION            1
+            372 LOAD_CONST              11 (4)
+            374 COMPARE_OP               0 (<)
+            376 EXTENDED_ARG             1
+            378 POP_JUMP_IF_FALSE      384
+
+185         380 EXTENDED_ARG             1
+            382 JUMP_ABSOLUTE          350
+
+186     >>  384 LOAD_FAST                6 (features)
+            386 LOAD_METHOD             10 (append)
+
+188         388 LOAD_CONST              13 ('Feature')
+
+189         390 LOAD_FAST                9 (layer_name)
+            392 FORMAT_VALUE             0
+            394 LOAD_CONST              14 (':')
+            396 LOAD_FAST                7 (annot_idx)
+            398 FORMAT_VALUE             0
+            400 LOAD_CONST              22 (':ellipse:')
+            402 LOAD_FAST               19 (el_idx)
+            404 FORMAT_VALUE             0
+            406 BUILD_STRING             5
+
+191         408 LOAD_FAST                9 (layer_name)
+
+192         410 LOAD_FAST                7 (annot_idx)
+
+193         412 LOAD_CONST              23 ('ellipse')
+
+194         414 LOAD_CONST              17 ('phi')
+
+190         416 LOAD_CONST              18 (('layer', 'layer_index', 'kind', 'source'))
+            418 BUILD_CONST_KEY_MAP      4
+
+196         420 LOAD_CONST              19 ('Polygon')
+            422 LOAD_FAST               18 (ring)
+            424 BUILD_LIST               1
+            426 LOAD_CONST              20 (('type', 'coordinates'))
+            428 BUILD_CONST_KEY_MAP      2
+
+187         430 LOAD_CONST              21 (('type', 'id', 'properties', 'geometry'))
+            432 BUILD_CONST_KEY_MAP      4
+
+186         434 CALL_METHOD              1
+            436 POP_TOP
+            438 EXTENDED_ARG             1
+            440 JUMP_ABSOLUTE          350
+        >>  442 JUMP_ABSOLUTE           88
+
+201     >>  444 LOAD_CONST              24 ('FeatureCollection')
+
+202         446 LOAD_FAST                6 (features)
+
+204         448 LOAD_CONST              25 ('image')
+
+205         450 LOAD_FAST                3 (width)
+
+206         452 LOAD_FAST                4 (height)
+
+207         454 LOAD_FAST                5 (scale)
+
+208         456 LOAD_FAST                0 (source_json)
+            458 LOAD_METHOD              0 (get)
+            460 LOAD_CONST              26 ('name')
+            462 CALL_METHOD              1
+
+204         464 LOAD_CONST              27 (('Width', 'Height', 'MicronPerPixels', 'FileName'))
+            466 BUILD_CONST_KEY_MAP      4
+
+203         468 BUILD_MAP                1
+
+200         470 LOAD_CONST              28 (('type', 'features', 'properties'))
+            472 BUILD_CONST_KEY_MAP      3
+            474 STORE_FAST              21 (geojson)
+
+212         476 LOAD_FAST               21 (geojson)
+            478 RETURN_VALUE
+
+Disassembly of <code object phi_to_geojson at 0x0000016F95EEEBE0, file "json2marks\converters\phi2geojson.py", line 215>:
+216           0 LOAD_GLOBAL              0 (logger)
+              2 LOAD_METHOD              1 (info)
+              4 LOAD_CONST               1 ('Reading annotation JSON: ')
+              6 LOAD_FAST                0 (input_path)
+              8 FORMAT_VALUE             0
+             10 BUILD_STRING             2
+             12 CALL_METHOD              1
+             14 POP_TOP
+
+217          16 LOAD_GLOBAL              2 (os)
+             18 LOAD_ATTR                3 (path)
+             20 LOAD_METHOD              4 (exists)
+             22 LOAD_FAST                0 (input_path)
+             24 CALL_METHOD              1
+             26 POP_JUMP_IF_TRUE        36
+
+218          28 LOAD_GLOBAL              5 (FileNotFoundError)
+             30 LOAD_FAST                0 (input_path)
+             32 CALL_FUNCTION            1
+             34 RAISE_VARARGS            1
+
+220     >>   36 LOAD_GLOBAL              6 (open)
+             38 LOAD_FAST                0 (input_path)
+             40 LOAD_CONST               2 ('r')
+             42 LOAD_CONST               3 ('utf-8')
+             44 LOAD_CONST               4 (('encoding',))
+             46 CALL_FUNCTION_KW         3
+             48 SETUP_WITH              26 (to 76)
+             50 STORE_FAST               2 (f)
+
+221          52 LOAD_GLOBAL              7 (json)
+             54 LOAD_METHOD              8 (load)
+             56 LOAD_FAST                2 (f)
+             58 CALL_METHOD              1
+             60 STORE_FAST               3 (data)
+             62 POP_BLOCK
+             64 LOAD_CONST               0 (None)
+             66 DUP_TOP
+             68 DUP_TOP
+             70 CALL_FUNCTION            3
+             72 POP_TOP
+             74 JUMP_FORWARD            16 (to 92)
+        >>   76 WITH_EXCEPT_START
+             78 POP_JUMP_IF_TRUE        82
+             80 RERAISE
+        >>   82 POP_TOP
+             84 POP_TOP
+             86 POP_TOP
+             88 POP_EXCEPT
+             90 POP_TOP
+
+223     >>   92 LOAD_GLOBAL              9 (standard_to_geojson)
+             94 LOAD_FAST                3 (data)
+             96 CALL_FUNCTION            1
+             98 STORE_FAST               4 (out)
+
+225         100 LOAD_FAST                1 (output_path)
+            102 POP_JUMP_IF_TRUE       128
+
+226         104 LOAD_GLOBAL              2 (os)
+            106 LOAD_ATTR                3 (path)
+            108 LOAD_METHOD             10 (splitext)
+            110 LOAD_FAST                0 (input_path)
+            112 CALL_METHOD              1
+            114 UNPACK_SEQUENCE          2
+            116 STORE_FAST               5 (base)
+            118 STORE_FAST               6 (_)
+
+227         120 LOAD_FAST                5 (base)
+            122 LOAD_CONST               5 ('_q.geojson')
+            124 BINARY_ADD
+            126 STORE_FAST               1 (output_path)
+
+229     >>  128 LOAD_GLOBAL              0 (logger)
+            130 LOAD_METHOD              1 (info)
+            132 LOAD_CONST               6 ('Writing GeoJSON: ')
+            134 LOAD_FAST                1 (output_path)
+            136 FORMAT_VALUE             0
+            138 BUILD_STRING             2
+            140 CALL_METHOD              1
+            142 POP_TOP
+
+230         144 LOAD_GLOBAL              6 (open)
+            146 LOAD_FAST                1 (output_path)
+            148 LOAD_CONST               7 ('w')
+            150 LOAD_CONST               3 ('utf-8')
+            152 LOAD_CONST               4 (('encoding',))
+            154 CALL_FUNCTION_KW         3
+            156 SETUP_WITH              32 (to 190)
+            158 STORE_FAST               2 (f)
+
+231         160 LOAD_GLOBAL              7 (json)
+            162 LOAD_ATTR               11 (dump)
+            164 LOAD_FAST                4 (out)
+            166 LOAD_FAST                2 (f)
+            168 LOAD_CONST               8 (2)
+            170 LOAD_CONST               9 (('indent',))
+            172 CALL_FUNCTION_KW         3
+            174 POP_TOP
+            176 POP_BLOCK
+            178 LOAD_CONST               0 (None)
+            180 DUP_TOP
+            182 DUP_TOP
+            184 CALL_FUNCTION            3
+            186 POP_TOP
+            188 JUMP_FORWARD            16 (to 206)
+        >>  190 WITH_EXCEPT_START
+            192 POP_JUMP_IF_TRUE       196
+            194 RERAISE
+        >>  196 POP_TOP
+            198 POP_TOP
+            200 POP_TOP
+            202 POP_EXCEPT
+            204 POP_TOP
+
+233     >>  206 LOAD_FAST                1 (output_path)
+            208 RETURN_VALUE
+
+
+======================================================================
+  # FUNCTION: _close_ring(coords)
+  # Locals: ('coords',)
+  # Constants: [None, 0, -1]
+  # Names: ()
+
+   31           0 LOAD_FAST                0 (coords)
+                2 POP_JUMP_IF_TRUE         8
+  
+   32           4 LOAD_FAST                0 (coords)
+                6 RETURN_VALUE
+  
+   33     >>    8 LOAD_FAST                0 (coords)
+               10 LOAD_CONST               1 (0)
+               12 BINARY_SUBSCR
+               14 LOAD_FAST                0 (coords)
+               16 LOAD_CONST               2 (-1)
+               18 BINARY_SUBSCR
+               20 COMPARE_OP               3 (!=)
+               22 POP_JUMP_IF_FALSE       38
+  
+   34          24 LOAD_FAST                0 (coords)
+               26 LOAD_FAST                0 (coords)
+               28 LOAD_CONST               1 (0)
+               30 BINARY_SUBSCR
+               32 BUILD_LIST               1
+               34 BINARY_ADD
+               36 STORE_FAST               0 (coords)
+  
+   35     >>   38 LOAD_FAST                0 (coords)
+               40 RETURN_VALUE
+
+
+======================================================================
+  # FUNCTION: _path_point_deltas(path_item)
+  # Locals: ('path_item',)
+  # Constants: ['Support both legacy list/tuple [dx,dy] and dict {dx,dy}.', 2, 0, 1, 'dx', 'dy', 'Unsupported path item: ', None]
+  # Names: ('isinstance', 'list', 'tuple', 'len', 'float', 'dict', 'ValueError')
+
+   40           0 LOAD_GLOBAL              0 (isinstance)
+                2 LOAD_FAST                0 (path_item)
+                4 LOAD_GLOBAL              1 (list)
+                6 LOAD_GLOBAL              2 (tuple)
+                8 BUILD_TUPLE              2
+               10 CALL_FUNCTION            2
+               12 POP_JUMP_IF_FALSE       50
+               14 LOAD_GLOBAL              3 (len)
+               16 LOAD_FAST                0 (path_item)
+               18 CALL_FUNCTION            1
+               20 LOAD_CONST               1 (2)
+               22 COMPARE_OP               5 (>=)
+               24 POP_JUMP_IF_FALSE       50
+  
+   41          26 LOAD_GLOBAL              4 (float)
+               28 LOAD_FAST                0 (path_item)
+               30 LOAD_CONST               2 (0)
+               32 BINARY_SUBSCR
+               34 CALL_FUNCTION            1
+               36 LOAD_GLOBAL              4 (float)
+               38 LOAD_FAST                0 (path_item)
+               40 LOAD_CONST               3 (1)
+               42 BINARY_SUBSCR
+               44 CALL_FUNCTION            1
+               46 BUILD_TUPLE              2
+               48 RETURN_VALUE
+  
+   42     >>   50 LOAD_GLOBAL              0 (isinstance)
+               52 LOAD_FAST                0 (path_item)
+               54 LOAD_GLOBAL              5 (dict)
+               56 CALL_FUNCTION            2
+               58 POP_JUMP_IF_FALSE      140
+  
+   43          60 LOAD_CONST               4 ('dx')
+               62 LOAD_FAST                0 (path_item)
+               64 CONTAINS_OP              0
+               66 POP_JUMP_IF_FALSE      100
+               68 LOAD_CONST               5 ('dy')
+               70 LOAD_FAST                0 (path_item)
+               72 CONTAINS_OP              0
+               74 POP_JUMP_IF_FALSE      100
+  
+   44          76 LOAD_GLOBAL              4 (float)
+               78 LOAD_FAST                0 (path_item)
+               80 LOAD_CONST               4 ('dx')
+               82 BINARY_SUBSCR
+               84 CALL_FUNCTION            1
+               86 LOAD_GLOBAL              4 (float)
+               88 LOAD_FAST                0 (path_item)
+               90 LOAD_CONST               5 ('dy')
+               92 BINARY_SUBSCR
+               94 CALL_FUNCTION            1
+               96 BUILD_TUPLE              2
+               98 RETURN_VALUE
+  
+   46     >>  100 LOAD_CONST               2 (0)
+              102 LOAD_FAST                0 (path_item)
+              104 CONTAINS_OP              0
+              106 POP_JUMP_IF_FALSE      140
+              108 LOAD_CONST               3 (1)
+              110 LOAD_FAST                0 (path_item)
+              112 CONTAINS_OP              0
+              114 POP_JUMP_IF_FALSE      140
+  
+   47         116 LOAD_GLOBAL              4 (float)
+              118 LOAD_FAST                0 (path_item)
+              120 LOAD_CONST               2 (0)
+              122 BINARY_SUBSCR
+              124 CALL_FUNCTION            1
+              126 LOAD_GLOBAL              4 (float)
+              128 LOAD_FAST                0 (path_item)
+              130 LOAD_CONST               3 (1)
+              132 BINARY_SUBSCR
+              134 CALL_FUNCTION            1
+              136 BUILD_TUPLE              2
+              138 RETURN_VALUE
+  
+   48     >>  140 LOAD_GLOBAL              6 (ValueError)
+              142 LOAD_CONST               6 ('Unsupported path item: ')
+              144 LOAD_FAST                0 (path_item)
+              146 FORMAT_VALUE             2 (repr)
+              148 BUILD_STRING             2
+              150 CALL_FUNCTION            1
+              152 RAISE_VARARGS            1
+              154 LOAD_CONST               7 (None)
+              156 RETURN_VALUE
+
+
+======================================================================
+  # FUNCTION: _path_to_points(exterior)
+  # Locals: ('exterior', 'start', 'path', 'x', 'y', 'points', 'item', 'dx', 'dy')
+  # Constants: [None, 'start', 'path', 'x', 0, 'y']
+  # Names: ('get', 'float', '_path_point_deltas', 'append')
+
+   52           0 LOAD_FAST                0 (exterior)
+                2 LOAD_METHOD              0 (get)
+                4 LOAD_CONST               1 ('start')
+                6 CALL_METHOD              1
+                8 JUMP_IF_TRUE_OR_POP     12
+               10 BUILD_MAP                0
+          >>   12 STORE_FAST               1 (start)
+  
+   53          14 LOAD_FAST                0 (exterior)
+               16 LOAD_METHOD              0 (get)
+               18 LOAD_CONST               2 ('path')
+               20 CALL_METHOD              1
+               22 JUMP_IF_TRUE_OR_POP     26
+               24 BUILD_LIST               0
+          >>   26 STORE_FAST               2 (path)
+  
+   55          28 LOAD_GLOBAL              1 (float)
+               30 LOAD_FAST                1 (start)
+               32 LOAD_METHOD              0 (get)
+               34 LOAD_CONST               3 ('x')
+               36 LOAD_CONST               4 (0)
+               38 CALL_METHOD              2
+               40 CALL_FUNCTION            1
+               42 STORE_FAST               3 (x)
+  
+   56          44 LOAD_GLOBAL              1 (float)
+               46 LOAD_FAST                1 (start)
+               48 LOAD_METHOD              0 (get)
+               50 LOAD_CONST               5 ('y')
+               52 LOAD_CONST               4 (0)
+               54 CALL_METHOD              2
+               56 CALL_FUNCTION            1
+               58 STORE_FAST               4 (y)
+  
+   58          60 LOAD_FAST                3 (x)
+               62 LOAD_FAST                4 (y)
+               64 BUILD_LIST               2
+               66 BUILD_LIST               1
+               68 STORE_FAST               5 (points)
+  
+   60          70 LOAD_FAST                2 (path)
+               72 GET_ITER
+          >>   74 FOR_ITER                46 (to 122)
+               76 STORE_FAST               6 (item)
+  
+   61          78 LOAD_GLOBAL              2 (_path_point_deltas)
+               80 LOAD_FAST                6 (item)
+               82 CALL_FUNCTION            1
+               84 UNPACK_SEQUENCE          2
+               86 STORE_FAST               7 (dx)
+               88 STORE_FAST               8 (dy)
+  
+   62          90 LOAD_FAST                3 (x)
+               92 LOAD_FAST                7 (dx)
+               94 INPLACE_ADD
+               96 STORE_FAST               3 (x)
+  
+   63          98 LOAD_FAST                4 (y)
+              100 LOAD_FAST                8 (dy)
+              102 INPLACE_ADD
+              104 STORE_FAST               4 (y)
+  
+   64         106 LOAD_FAST                5 (points)
+              108 LOAD_METHOD              3 (append)
+              110 LOAD_FAST                3 (x)
+              112 LOAD_FAST                4 (y)
+              114 BUILD_LIST               2
+              116 CALL_METHOD              1
+              118 POP_TOP
+              120 JUMP_ABSOLUTE           74
+  
+   66     >>  122 LOAD_FAST                5 (points)
+              124 RETURN_VALUE
+
+
+======================================================================
+  # FUNCTION: _ellipse_to_ring(ellipse, *, n)
+  # Locals: ('ellipse', 'n', 'center', 'cx', 'cy', 'a', 'b', 'pts', 'i', 't')
+  # Constants: [None, 'center', 'x', 0, 'y', 'a', 'b', 2.0]
+  # Names: ('get', 'float', 'range', 'math', 'pi', 'append', 'cos', 'sin', '_close_ring')
+
+   70           0 LOAD_FAST                0 (ellipse)
+                2 LOAD_METHOD              0 (get)
+                4 LOAD_CONST               1 ('center')
+                6 CALL_METHOD              1
+                8 JUMP_IF_TRUE_OR_POP     12
+               10 BUILD_MAP                0
+          >>   12 STORE_FAST               2 (center)
+  
+   71          14 LOAD_GLOBAL              1 (float)
+               16 LOAD_FAST                2 (center)
+               18 LOAD_METHOD              0 (get)
+               20 LOAD_CONST               2 ('x')
+               22 LOAD_CONST               3 (0)
+               24 CALL_METHOD              2
+               26 CALL_FUNCTION            1
+               28 STORE_FAST               3 (cx)
+  
+   72          30 LOAD_GLOBAL              1 (float)
+               32 LOAD_FAST                2 (center)
+               34 LOAD_METHOD              0 (get)
+               36 LOAD_CONST               4 ('y')
+               38 LOAD_CONST               3 (0)
+               40 CALL_METHOD              2
+               42 CALL_FUNCTION            1
+               44 STORE_FAST               4 (cy)
+  
+   73          46 LOAD_GLOBAL              1 (float)
+               48 LOAD_FAST                0 (ellipse)
+               50 LOAD_METHOD              0 (get)
+               52 LOAD_CONST               5 ('a')
+               54 LOAD_CONST               3 (0)
+               56 CALL_METHOD              2
+               58 CALL_FUNCTION            1
+               60 STORE_FAST               5 (a)
+  
+   74          62 LOAD_GLOBAL              1 (float)
+               64 LOAD_FAST                0 (ellipse)
+               66 LOAD_METHOD              0 (get)
+               68 LOAD_CONST               6 ('b')
+               70 LOAD_CONST               3 (0)
+               72 CALL_METHOD              2
+               74 CALL_FUNCTION            1
+               76 STORE_FAST               6 (b)
+  
+   76          78 LOAD_FAST                5 (a)
+               80 LOAD_CONST               3 (0)
+               82 COMPARE_OP               1 (<=)
+               84 POP_JUMP_IF_TRUE        94
+               86 LOAD_FAST                6 (b)
+               88 LOAD_CONST               3 (0)
+               90 COMPARE_OP               1 (<=)
+               92 POP_JUMP_IF_FALSE       98
+  
+   77     >>   94 BUILD_LIST               0
+               96 RETURN_VALUE
+  
+   79     >>   98 BUILD_LIST               0
+              100 STORE_FAST               7 (pts)
+  
+   80         102 LOAD_GLOBAL              2 (range)
+              104 LOAD_FAST                1 (n)
+              106 CALL_FUNCTION            1
+              108 GET_ITER
+          >>  110 FOR_ITER                64 (to 176)
+              112 STORE_FAST               8 (i)
+  
+   81         114 LOAD_CONST               7 (2.0)
+              116 LOAD_GLOBAL              3 (math)
+              118 LOAD_ATTR                4 (pi)
+              120 BINARY_MULTIPLY
+              122 LOAD_FAST                8 (i)
+              124 LOAD_FAST                1 (n)
+              126 BINARY_TRUE_DIVIDE
+              128 BINARY_MULTIPLY
+              130 STORE_FAST               9 (t)
+  
+   82         132 LOAD_FAST                7 (pts)
+              134 LOAD_METHOD              5 (append)
+              136 LOAD_FAST                3 (cx)
+              138 LOAD_FAST                5 (a)
+              140 LOAD_GLOBAL              3 (math)
+              142 LOAD_METHOD              6 (cos)
+              144 LOAD_FAST                9 (t)
+              146 CALL_METHOD              1
+              148 BINARY_MULTIPLY
+              150 BINARY_ADD
+              152 LOAD_FAST                4 (cy)
+              154 LOAD_FAST                6 (b)
+              156 LOAD_GLOBAL              3 (math)
+              158 LOAD_METHOD              7 (sin)
+              160 LOAD_FAST                9 (t)
+              162 CALL_METHOD              1
+              164 BINARY_MULTIPLY
+              166 BINARY_ADD
+              168 BUILD_LIST               2
+              170 CALL_METHOD              1
+              172 POP_TOP
+              174 JUMP_ABSOLUTE          110
+  
+   83     >>  176 LOAD_GLOBAL              8 (_close_ring)
+              178 LOAD_FAST                7 (pts)
+              180 CALL_FUNCTION            1
+              182 RETURN_VALUE
+
+
+======================================================================
+  # FUNCTION: _iter_regions_and_ellipses(annotation)
+  # Locals: ('annotation', 'regions', 'ellipses', 'areas', 'area', 'r', 'item', 'e')
+  # Constants: ['Extract regions/ellipses across all areas in an annotation.', 'areas', 'regions', 'exterior', None, 'ellipses']
+  # Names: ('get', 'isinstance', 'dict', 'list', 'append')
+
+   88           0 BUILD_LIST               0
+                2 STORE_FAST               1 (regions)
+  
+   89           4 BUILD_LIST               0
+                6 STORE_FAST               2 (ellipses)
+  
+   91           8 LOAD_FAST                0 (annotation)
+               10 LOAD_METHOD              0 (get)
+               12 LOAD_CONST               1 ('areas')
+               14 CALL_METHOD              1
+               16 JUMP_IF_TRUE_OR_POP     20
+               18 BUILD_LIST               0
+          >>   20 STORE_FAST               3 (areas)
+  
+   92          22 LOAD_GLOBAL              1 (isinstance)
+               24 LOAD_FAST                3 (areas)
+               26 LOAD_GLOBAL              2 (dict)
+               28 CALL_FUNCTION            2
+               30 POP_JUMP_IF_FALSE       38
+  
+   93          32 LOAD_FAST                3 (areas)
+               34 BUILD_LIST               1
+               36 STORE_FAST               3 (areas)
+  
+   95     >>   38 LOAD_FAST                3 (areas)
+               40 GET_ITER
+          >>   42 FOR_ITER               162 (to 206)
+               44 STORE_FAST               4 (area)
+  
+   96          46 LOAD_GLOBAL              1 (isinstance)
+               48 LOAD_FAST                4 (area)
+               50 LOAD_GLOBAL              2 (dict)
+               52 CALL_FUNCTION            2
+               54 POP_JUMP_IF_TRUE        58
+  
+   97          56 JUMP_ABSOLUTE           42
+  
+   99     >>   58 LOAD_FAST                4 (area)
+               60 LOAD_METHOD              0 (get)
+               62 LOAD_CONST               2 ('regions')
+               64 CALL_METHOD              1
+               66 STORE_FAST               5 (r)
+  
+  100          68 LOAD_GLOBAL              1 (isinstance)
+               70 LOAD_FAST                5 (r)
+               72 LOAD_GLOBAL              2 (dict)
+               74 CALL_FUNCTION            2
+               76 POP_JUMP_IF_FALSE       84
+  
+  101          78 LOAD_FAST                5 (r)
+               80 BUILD_LIST               1
+               82 STORE_FAST               5 (r)
+  
+  102     >>   84 LOAD_GLOBAL              1 (isinstance)
+               86 LOAD_FAST                5 (r)
+               88 LOAD_GLOBAL              3 (list)
+               90 CALL_FUNCTION            2
+               92 POP_JUMP_IF_FALSE      138
+  
+  103          94 LOAD_FAST                5 (r)
+               96 GET_ITER
+          >>   98 FOR_ITER                38 (to 138)
+              100 STORE_FAST               6 (item)
+  
+  104         102 LOAD_GLOBAL              1 (isinstance)
+              104 LOAD_FAST                6 (item)
+              106 LOAD_GLOBAL              2 (dict)
+              108 CALL_FUNCTION            2
+              110 POP_JUMP_IF_FALSE       98
+              112 LOAD_FAST                6 (item)
+              114 LOAD_METHOD              0 (get)
+              116 LOAD_CONST               3 ('exterior')
+              118 CALL_METHOD              1
+              120 LOAD_CONST               4 (None)
+              122 IS_OP                    1
+              124 POP_JUMP_IF_FALSE       98
+  
+  105         126 LOAD_FAST                1 (regions)
+              128 LOAD_METHOD              4 (append)
+              130 LOAD_FAST                6 (item)
+              132 CALL_METHOD              1
+              134 POP_TOP
+              136 JUMP_ABSOLUTE           98
+  
+  107     >>  138 LOAD_FAST                4 (area)
+              140 LOAD_METHOD              0 (get)
+              142 LOAD_CONST               5 ('ellipses')
+              144 CALL_METHOD              1
+              146 STORE_FAST               7 (e)
+  
+  108         148 LOAD_GLOBAL              1 (isinstance)
+              150 LOAD_FAST                7 (e)
+              152 LOAD_GLOBAL              2 (dict)
+              154 CALL_FUNCTION            2
+              156 POP_JUMP_IF_FALSE      164
+  
+  109         158 LOAD_FAST                7 (e)
+              160 BUILD_LIST               1
+              162 STORE_FAST               7 (e)
+  
+  110     >>  164 LOAD_GLOBAL              1 (isinstance)
+              166 LOAD_FAST                7 (e)
+              168 LOAD_GLOBAL              3 (list)
+              170 CALL_FUNCTION            2
+              172 POP_JUMP_IF_FALSE       42
+  
+  111         174 LOAD_FAST                7 (e)
+              176 GET_ITER
+          >>  178 FOR_ITER                24 (to 204)
+              180 STORE_FAST               6 (item)
+  
+  112         182 LOAD_GLOBAL              1 (isinstance)
+              184 LOAD_FAST                6 (item)
+              186 LOAD_GLOBAL              2 (dict)
+              188 CALL_FUNCTION            2
+              190 POP_JUMP_IF_FALSE      178
+  
+  113         192 LOAD_FAST                2 (ellipses)
+              194 LOAD_METHOD              4 (append)
+              196 LOAD_FAST                6 (item)
+              198 CALL_METHOD              1
+              200 POP_TOP
+              202 JUMP_ABSOLUTE          178
+          >>  204 JUMP_ABSOLUTE           42
+  
+  115     >>  206 LOAD_FAST                1 (regions)
+              208 LOAD_FAST                2 (ellipses)
+              210 BUILD_TUPLE              2
+              212 RETURN_VALUE
+
+
+======================================================================
+  # FUNCTION: standard_to_geojson(source_json)
+  # Locals: ('source_json', 'annotations', 'size', 'width', 'height', 'scale', 'features', 'annot_idx', 'annot', 'layer_name', 'regions', 'ellipses', 'reg_idx', 'region', 'exterior', 'outer', 'holes', 'h', 'ring', 'el_idx', 'el', 'geojson')
+  # Constants: ["Convert 'standard/phi-like' annotations JSON -> GeoJSON FeatureCollection.\n\n    Supports inputs like:\n      - data/exmp_standard/qcyte_standard_annotation_format.json (layerName + dx/dy)\n      - phi-like variants that store path items as [dx, dy]\n\n    Geometry mapping:\n      - regions -> Polygon (outer + holes)\n      - ellipses -> Polygon approximation\n    ", 'annotations', "Expected 'annotations' to be a list", 'size', 'width', 'height', 'scale', 'layerName', None, 'layer_name', 'exterior', 4, 'holes', 'Feature', ':', ':region:', 'region', 'phi', ('layer', 'layer_index', 'kind', 'source'), 'Polygon', ('type', 'coordinates'), ('type', 'id', 'properties', 'geometry'), ':ellipse:', 'ellipse', 'FeatureCollection', 'image', 'name', ('Width', 'Height', 'MicronPerPixels', 'FileName'), ('type', 'features', 'properties')]
+  # Names: ('get', 'isinstance', 'list', 'TypeError', 'enumerate', 'dict', '_iter_regions_and_ellipses', '_close_ring', '_path_to_points', 'len', 'append', '_ellipse_to_ring')
+
+  129           0 LOAD_FAST                0 (source_json)
+                2 LOAD_METHOD              0 (get)
+                4 LOAD_CONST               1 ('annotations')
+                6 CALL_METHOD              1
+                8 JUMP_IF_TRUE_OR_POP     12
+               10 BUILD_LIST               0
+          >>   12 STORE_FAST               1 (annotations)
+  
+  130          14 LOAD_GLOBAL              1 (isinstance)
+               16 LOAD_FAST                1 (annotations)
+               18 LOAD_GLOBAL              2 (list)
+               20 CALL_FUNCTION            2
+               22 POP_JUMP_IF_TRUE        32
+  
+  131          24 LOAD_GLOBAL              3 (TypeError)
+               26 LOAD_CONST               2 ("Expected 'annotations' to be a list")
+               28 CALL_FUNCTION            1
+               30 RAISE_VARARGS            1
+  
+  133     >>   32 LOAD_FAST                0 (source_json)
+               34 LOAD_METHOD              0 (get)
+               36 LOAD_CONST               3 ('size')
+               38 CALL_METHOD              1
+               40 JUMP_IF_TRUE_OR_POP     44
+               42 BUILD_MAP                0
+          >>   44 STORE_FAST               2 (size)
+  
+  134          46 LOAD_FAST                2 (size)
+               48 LOAD_METHOD              0 (get)
+               50 LOAD_CONST               4 ('width')
+               52 CALL_METHOD              1
+               54 STORE_FAST               3 (width)
+  
+  135          56 LOAD_FAST                2 (size)
+               58 LOAD_METHOD              0 (get)
+               60 LOAD_CONST               5 ('height')
+               62 CALL_METHOD              1
+               64 STORE_FAST               4 (height)
+  
+  136          66 LOAD_FAST                2 (size)
+               68 LOAD_METHOD              0 (get)
+               70 LOAD_CONST               6 ('scale')
+               72 CALL_METHOD              1
+               74 STORE_FAST               5 (scale)
+  
+  138          76 BUILD_LIST               0
+               78 STORE_FAST               6 (features)
+  
+  140          80 LOAD_GLOBAL              4 (enumerate)
+               82 LOAD_FAST                1 (annotations)
+               84 CALL_FUNCTION            1
+               86 GET_ITER
+          >>   88 EXTENDED_ARG             1
+               90 FOR_ITER               352 (to 444)
+               92 UNPACK_SEQUENCE          2
+               94 STORE_FAST               7 (annot_idx)
+               96 STORE_FAST               8 (annot)
+  
+  141          98 LOAD_GLOBAL              1 (isinstance)
+              100 LOAD_FAST                8 (annot)
+              102 LOAD_GLOBAL              5 (dict)
+              104 CALL_FUNCTION            2
+              106 POP_JUMP_IF_TRUE       110
+  
+  142         108 JUMP_ABSOLUTE           88
+  
+  144     >>  110 LOAD_FAST                8 (annot)
+              112 LOAD_METHOD              0 (get)
+              114 LOAD_CONST               7 ('layerName')
+              116 CALL_METHOD              1
+              118 STORE_FAST               9 (layer_name)
+  
+  145         120 LOAD_FAST                9 (layer_name)
+              122 LOAD_CONST               8 (None)
+              124 IS_OP                    0
+              126 POP_JUMP_IF_FALSE      138
+  
+  146         128 LOAD_FAST                8 (annot)
+              130 LOAD_METHOD              0 (get)
+              132 LOAD_CONST               9 ('layer_name')
+              134 CALL_METHOD              1
+              136 STORE_FAST               9 (layer_name)
+  
+  148     >>  138 LOAD_GLOBAL              6 (_iter_regions_and_ellipses)
+              140 LOAD_FAST                8 (annot)
+              142 CALL_FUNCTION            1
+              144 UNPACK_SEQUENCE          2
+              146 STORE_FAST              10 (regions)
+              148 STORE_FAST              11 (ellipses)
+  
+  151         150 LOAD_GLOBAL              4 (enumerate)
+              152 LOAD_FAST               10 (regions)
+              154 CALL_FUNCTION            1
+              156 GET_ITER
+          >>  158 FOR_ITER               182 (to 342)
+              160 UNPACK_SEQUENCE          2
+              162 STORE_FAST              12 (reg_idx)
+              164 STORE_FAST              13 (region)
+  
+  152         166 LOAD_FAST               13 (region)
+              168 LOAD_METHOD              0 (get)
+              170 LOAD_CONST              10 ('exterior')
+              172 CALL_METHOD              1
+              174 STORE_FAST              14 (exterior)
+  
+  153         176 LOAD_GLOBAL              1 (isinstance)
+              178 LOAD_FAST               14 (exterior)
+              180 LOAD_GLOBAL              5 (dict)
+              182 CALL_FUNCTION            2
+              184 POP_JUMP_IF_TRUE       188
+  
+  154         186 JUMP_ABSOLUTE          158
+  
+  156     >>  188 LOAD_GLOBAL              7 (_close_ring)
+              190 LOAD_GLOBAL              8 (_path_to_points)
+              192 LOAD_FAST               14 (exterior)
+              194 CALL_FUNCTION            1
+              196 CALL_FUNCTION            1
+              198 STORE_FAST              15 (outer)
+  
+  157         200 LOAD_GLOBAL              9 (len)
+              202 LOAD_FAST               15 (outer)
+              204 CALL_FUNCTION            1
+              206 LOAD_CONST              11 (4)
+              208 COMPARE_OP               0 (<)
+              210 POP_JUMP_IF_FALSE      214
+  
+  158         212 JUMP_ABSOLUTE          158
+  
+  160     >>  214 BUILD_LIST               0
+              216 STORE_FAST              16 (holes)
+  
+  161         218 LOAD_FAST               13 (region)
+              220 LOAD_METHOD              0 (get)
+              222 LOAD_CONST              12 ('holes')
+              224 CALL_METHOD              1
+              226 JUMP_IF_TRUE_OR_POP    230
+              228 BUILD_LIST               0
+          >>  230 GET_ITER
+          >>  232 FOR_ITER                48 (to 282)
+              234 STORE_FAST              17 (h)
+  
+  162         236 LOAD_GLOBAL              1 (isinstance)
+              238 LOAD_FAST               17 (h)
+              240 LOAD_GLOBAL              5 (dict)
+              242 CALL_FUNCTION            2
+              244 POP_JUMP_IF_FALSE      232
+  
+  163         246 LOAD_GLOBAL              7 (_close_ring)
+              248 LOAD_GLOBAL              8 (_path_to_points)
+              250 LOAD_FAST               17 (h)
+              252 CALL_FUNCTION            1
+              254 CALL_FUNCTION            1
+              256 STORE_FAST              18 (ring)
+  
+  164         258 LOAD_GLOBAL              9 (len)
+              260 LOAD_FAST               18 (ring)
+              262 CALL_FUNCTION            1
+              264 LOAD_CONST              11 (4)
+              266 COMPARE_OP               5 (>=)
+              268 POP_JUMP_IF_FALSE      232
+  
+  165         270 LOAD_FAST               16 (holes)
+              272 LOAD_METHOD             10 (append)
+              274 LOAD_FAST               18 (ring)
+              276 CALL_METHOD              1
+              278 POP_TOP
+              280 JUMP_ABSOLUTE          232
+  
+  167     >>  282 LOAD_FAST                6 (features)
+              284 LOAD_METHOD             10 (append)
+  
+  169         286 LOAD_CONST              13 ('Feature')
+  
+  170         288 LOAD_FAST                9 (layer_name)
+              290 FORMAT_VALUE             0
+              292 LOAD_CONST              14 (':')
+              294 LOAD_FAST                7 (annot_idx)
+              296 FORMAT_VALUE             0
+              298 LOAD_CONST              15 (':region:')
+              300 LOAD_FAST               12 (reg_idx)
+              302 FORMAT_VALUE             0
+              304 BUILD_STRING             5
+  
+  172         306 LOAD_FAST                9 (layer_name)
+  
+  173         308 LOAD_FAST                7 (annot_idx)
+  
+  174         310 LOAD_CONST              16 ('region')
+  
+  175         312 LOAD_CONST              17 ('phi')
+  
+  171         314 LOAD_CONST              18 (('layer', 'layer_index', 'kind', 'source'))
+              316 BUILD_CONST_KEY_MAP      4
+  
+  177         318 LOAD_CONST              19 ('Polygon')
+              320 LOAD_FAST               15 (outer)
+              322 BUILD_LIST               1
+              324 LOAD_FAST               16 (holes)
+              326 BINARY_ADD
+              328 LOAD_CONST              20 (('type', 'coordinates'))
+              330 BUILD_CONST_KEY_MAP      2
+  
+  168         332 LOAD_CONST              21 (('type', 'id', 'properties', 'geometry'))
+              334 BUILD_CONST_KEY_MAP      4
+  
+  167         336 CALL_METHOD              1
+              338 POP_TOP
+              340 JUMP_ABSOLUTE          158
+  
+  182     >>  342 LOAD_GLOBAL              4 (enumerate)
+              344 LOAD_FAST               11 (ellipses)
+              346 CALL_FUNCTION            1
+              348 GET_ITER
+          >>  350 FOR_ITER                90 (to 442)
+              352 UNPACK_SEQUENCE          2
+              354 STORE_FAST              19 (el_idx)
+              356 STORE_FAST              20 (el)
+  
+  183         358 LOAD_GLOBAL             11 (_ellipse_to_ring)
+              360 LOAD_FAST               20 (el)
+              362 CALL_FUNCTION            1
+              364 STORE_FAST              18 (ring)
+  
+  184         366 LOAD_GLOBAL              9 (len)
+              368 LOAD_FAST               18 (ring)
+              370 CALL_FUNCTION            1
+              372 LOAD_CONST              11 (4)
+              374 COMPARE_OP               0 (<)
+              376 EXTENDED_ARG             1
+              378 POP_JUMP_IF_FALSE      384
+  
+  185         380 EXTENDED_ARG             1
+              382 JUMP_ABSOLUTE          350
+  
+  186     >>  384 LOAD_FAST                6 (features)
+              386 LOAD_METHOD             10 (append)
+  
+  188         388 LOAD_CONST              13 ('Feature')
+  
+  189         390 LOAD_FAST                9 (layer_name)
+              392 FORMAT_VALUE             0
+              394 LOAD_CONST              14 (':')
+              396 LOAD_FAST                7 (annot_idx)
+              398 FORMAT_VALUE             0
+              400 LOAD_CONST              22 (':ellipse:')
+              402 LOAD_FAST               19 (el_idx)
+              404 FORMAT_VALUE             0
+              406 BUILD_STRING             5
+  
+  191         408 LOAD_FAST                9 (layer_name)
+  
+  192         410 LOAD_FAST                7 (annot_idx)
+  
+  193         412 LOAD_CONST              23 ('ellipse')
+  
+  194         414 LOAD_CONST              17 ('phi')
+  
+  190         416 LOAD_CONST              18 (('layer', 'layer_index', 'kind', 'source'))
+              418 BUILD_CONST_KEY_MAP      4
+  
+  196         420 LOAD_CONST              19 ('Polygon')
+              422 LOAD_FAST               18 (ring)
+              424 BUILD_LIST               1
+              426 LOAD_CONST              20 (('type', 'coordinates'))
+              428 BUILD_CONST_KEY_MAP      2
+  
+  187         430 LOAD_CONST              21 (('type', 'id', 'properties', 'geometry'))
+              432 BUILD_CONST_KEY_MAP      4
+  
+  186         434 CALL_METHOD              1
+              436 POP_TOP
+              438 EXTENDED_ARG             1
+              440 JUMP_ABSOLUTE          350
+          >>  442 JUMP_ABSOLUTE           88
+  
+  201     >>  444 LOAD_CONST              24 ('FeatureCollection')
+  
+  202         446 LOAD_FAST                6 (features)
+  
+  204         448 LOAD_CONST              25 ('image')
+  
+  205         450 LOAD_FAST                3 (width)
+  
+  206         452 LOAD_FAST                4 (height)
+  
+  207         454 LOAD_FAST                5 (scale)
+  
+  208         456 LOAD_FAST                0 (source_json)
+              458 LOAD_METHOD              0 (get)
+              460 LOAD_CONST              26 ('name')
+              462 CALL_METHOD              1
+  
+  204         464 LOAD_CONST              27 (('Width', 'Height', 'MicronPerPixels', 'FileName'))
+              466 BUILD_CONST_KEY_MAP      4
+  
+  203         468 BUILD_MAP                1
+  
+  200         470 LOAD_CONST              28 (('type', 'features', 'properties'))
+              472 BUILD_CONST_KEY_MAP      3
+              474 STORE_FAST              21 (geojson)
+  
+  212         476 LOAD_FAST               21 (geojson)
+              478 RETURN_VALUE
+
+
+======================================================================
+  # FUNCTION: phi_to_geojson(input_path, output_path)
+  # Locals: ('input_path', 'output_path', 'f', 'data', 'out', 'base', '_')
+  # Constants: [None, 'Reading annotation JSON: ', 'r', 'utf-8', ('encoding',), '_q.geojson', 'Writing GeoJSON: ', 'w', 2, ('indent',)]
+  # Names: ('logger', 'info', 'os', 'path', 'exists', 'FileNotFoundError', 'open', 'json', 'load', 'standard_to_geojson', 'splitext', 'dump')
+
+  216           0 LOAD_GLOBAL              0 (logger)
+                2 LOAD_METHOD              1 (info)
+                4 LOAD_CONST               1 ('Reading annotation JSON: ')
+                6 LOAD_FAST                0 (input_path)
+                8 FORMAT_VALUE             0
+               10 BUILD_STRING             2
+               12 CALL_METHOD              1
+               14 POP_TOP
+  
+  217          16 LOAD_GLOBAL              2 (os)
+               18 LOAD_ATTR                3 (path)
+               20 LOAD_METHOD              4 (exists)
+               22 LOAD_FAST                0 (input_path)
+               24 CALL_METHOD              1
+               26 POP_JUMP_IF_TRUE        36
+  
+  218          28 LOAD_GLOBAL              5 (FileNotFoundError)
+               30 LOAD_FAST                0 (input_path)
+               32 CALL_FUNCTION            1
+               34 RAISE_VARARGS            1
+  
+  220     >>   36 LOAD_GLOBAL              6 (open)
+               38 LOAD_FAST                0 (input_path)
+               40 LOAD_CONST               2 ('r')
+               42 LOAD_CONST               3 ('utf-8')
+               44 LOAD_CONST               4 (('encoding',))
+               46 CALL_FUNCTION_KW         3
+               48 SETUP_WITH              26 (to 76)
+               50 STORE_FAST               2 (f)
+  
+  221          52 LOAD_GLOBAL              7 (json)
+               54 LOAD_METHOD              8 (load)
+               56 LOAD_FAST                2 (f)
+               58 CALL_METHOD              1
+               60 STORE_FAST               3 (data)
+               62 POP_BLOCK
+               64 LOAD_CONST               0 (None)
+               66 DUP_TOP
+               68 DUP_TOP
+               70 CALL_FUNCTION            3
+               72 POP_TOP
+               74 JUMP_FORWARD            16 (to 92)
+          >>   76 WITH_EXCEPT_START
+               78 POP_JUMP_IF_TRUE        82
+               80 RERAISE
+          >>   82 POP_TOP
+               84 POP_TOP
+               86 POP_TOP
+               88 POP_EXCEPT
+               90 POP_TOP
+  
+  223     >>   92 LOAD_GLOBAL              9 (standard_to_geojson)
+               94 LOAD_FAST                3 (data)
+               96 CALL_FUNCTION            1
+               98 STORE_FAST               4 (out)
+  
+  225         100 LOAD_FAST                1 (output_path)
+              102 POP_JUMP_IF_TRUE       128
+  
+  226         104 LOAD_GLOBAL              2 (os)
+              106 LOAD_ATTR                3 (path)
+              108 LOAD_METHOD             10 (splitext)
+              110 LOAD_FAST                0 (input_path)
+              112 CALL_METHOD              1
+              114 UNPACK_SEQUENCE          2
+              116 STORE_FAST               5 (base)
+              118 STORE_FAST               6 (_)
+  
+  227         120 LOAD_FAST                5 (base)
+              122 LOAD_CONST               5 ('_q.geojson')
+              124 BINARY_ADD
+              126 STORE_FAST               1 (output_path)
+  
+  229     >>  128 LOAD_GLOBAL              0 (logger)
+              130 LOAD_METHOD              1 (info)
+              132 LOAD_CONST               6 ('Writing GeoJSON: ')
+              134 LOAD_FAST                1 (output_path)
+              136 FORMAT_VALUE             0
+              138 BUILD_STRING             2
+              140 CALL_METHOD              1
+              142 POP_TOP
+  
+  230         144 LOAD_GLOBAL              6 (open)
+              146 LOAD_FAST                1 (output_path)
+              148 LOAD_CONST               7 ('w')
+              150 LOAD_CONST               3 ('utf-8')
+              152 LOAD_CONST               4 (('encoding',))
+              154 CALL_FUNCTION_KW         3
+              156 SETUP_WITH              32 (to 190)
+              158 STORE_FAST               2 (f)
+  
+  231         160 LOAD_GLOBAL              7 (json)
+              162 LOAD_ATTR               11 (dump)
+              164 LOAD_FAST                4 (out)
+              166 LOAD_FAST                2 (f)
+              168 LOAD_CONST               8 (2)
+              170 LOAD_CONST               9 (('indent',))
+              172 CALL_FUNCTION_KW         3
+              174 POP_TOP
+              176 POP_BLOCK
+              178 LOAD_CONST               0 (None)
+              180 DUP_TOP
+              182 DUP_TOP
+              184 CALL_FUNCTION            3
+              186 POP_TOP
+              188 JUMP_FORWARD            16 (to 206)
+          >>  190 WITH_EXCEPT_START
+              192 POP_JUMP_IF_TRUE       196
+              194 RERAISE
+          >>  196 POP_TOP
+              198 POP_TOP
+              200 POP_TOP
+              202 POP_EXCEPT
+              204 POP_TOP
+  
+  233     >>  206 LOAD_FAST                1 (output_path)
+              208 RETURN_VALUE

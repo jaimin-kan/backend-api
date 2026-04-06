@@ -1,0 +1,900 @@
+# Full disassembly of: json2marks\converters\registry.py
+
+# MODULE: json2marks\converters\registry.py
+# Locals: ()
+# Constants: [0, ('annotations',), None, ('dataclass',), ('Any', 'Dict', 'Optional'), 1, ('BaseGeoJSONConverter', 'ConversionResult', 'PassthroughGeoJSONConverter'), 'Any', 'bool', ('data', 'return'), '_looks_like_geojson_dict', True, ('frozen',), 'HisGeoJSONConverter', 'QcGeoJSONConverter', 'PhiGeoJSONConverter', 'str', 'BaseGeoJSONConverter', ('annotation_type', 'return'), 'get_geojson_converter', ('output_path', 'return'), 'maybe_reuse_existing_geojson']
+# Names: ('__future__', 'annotations', 'json', 'os', 'dataclasses', 'dataclass', 'typing', 'Any', 'Dict', 'Optional', 'base', 'BaseGeoJSONConverter', 'ConversionResult', 'PassthroughGeoJSONConverter', '_looks_like_geojson_dict', 'HisGeoJSONConverter', 'QcGeoJSONConverter', 'PhiGeoJSONConverter', 'get_geojson_converter', 'maybe_reuse_existing_geojson')
+
+  9           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (('annotations',))
+              4 IMPORT_NAME              0 (__future__)
+              6 IMPORT_FROM              1 (annotations)
+              8 STORE_NAME               1 (annotations)
+             10 POP_TOP
+
+ 11          12 LOAD_CONST               0 (0)
+             14 LOAD_CONST               2 (None)
+             16 IMPORT_NAME              2 (json)
+             18 STORE_NAME               2 (json)
+
+ 12          20 LOAD_CONST               0 (0)
+             22 LOAD_CONST               2 (None)
+             24 IMPORT_NAME              3 (os)
+             26 STORE_NAME               3 (os)
+
+ 13          28 LOAD_CONST               0 (0)
+             30 LOAD_CONST               3 (('dataclass',))
+             32 IMPORT_NAME              4 (dataclasses)
+             34 IMPORT_FROM              5 (dataclass)
+             36 STORE_NAME               5 (dataclass)
+             38 POP_TOP
+
+ 14          40 LOAD_CONST               0 (0)
+             42 LOAD_CONST               4 (('Any', 'Dict', 'Optional'))
+             44 IMPORT_NAME              6 (typing)
+             46 IMPORT_FROM              7 (Any)
+             48 STORE_NAME               7 (Any)
+             50 IMPORT_FROM              8 (Dict)
+             52 STORE_NAME               8 (Dict)
+             54 IMPORT_FROM              9 (Optional)
+             56 STORE_NAME               9 (Optional)
+             58 POP_TOP
+
+ 16          60 LOAD_CONST               5 (1)
+             62 LOAD_CONST               6 (('BaseGeoJSONConverter', 'ConversionResult', 'PassthroughGeoJSONConverter'))
+             64 IMPORT_NAME             10 (base)
+             66 IMPORT_FROM             11 (BaseGeoJSONConverter)
+             68 STORE_NAME              11 (BaseGeoJSONConverter)
+             70 IMPORT_FROM             12 (ConversionResult)
+             72 STORE_NAME              12 (ConversionResult)
+             74 IMPORT_FROM             13 (PassthroughGeoJSONConverter)
+             76 STORE_NAME              13 (PassthroughGeoJSONConverter)
+             78 POP_TOP
+
+ 19          80 LOAD_CONST               7 ('Any')
+             82 LOAD_CONST               8 ('bool')
+             84 LOAD_CONST               9 (('data', 'return'))
+             86 BUILD_CONST_KEY_MAP      2
+             88 LOAD_CONST              10 (<code object _looks_like_geojson_dict at 0x0000016F95EFB500, file "json2marks\converters\registry.py", line 19>)
+             90 LOAD_CONST              11 ('_looks_like_geojson_dict')
+             92 MAKE_FUNCTION            4 (annotations)
+             94 STORE_NAME              14 (_looks_like_geojson_dict)
+
+ 23          96 LOAD_NAME                5 (dataclass)
+             98 LOAD_CONST              12 (True)
+            100 LOAD_CONST              13 (('frozen',))
+            102 CALL_FUNCTION_KW         1
+
+ 24         104 LOAD_BUILD_CLASS
+            106 LOAD_CONST              14 (<code object HisGeoJSONConverter at 0x0000016F95EEE9D0, file "json2marks\converters\registry.py", line 23>)
+            108 LOAD_CONST              15 ('HisGeoJSONConverter')
+            110 MAKE_FUNCTION            0
+            112 LOAD_CONST              15 ('HisGeoJSONConverter')
+            114 LOAD_NAME               11 (BaseGeoJSONConverter)
+            116 CALL_FUNCTION            3
+            118 CALL_FUNCTION            1
+            120 STORE_NAME              15 (HisGeoJSONConverter)
+
+ 41         122 LOAD_NAME                5 (dataclass)
+            124 LOAD_CONST              12 (True)
+            126 LOAD_CONST              13 (('frozen',))
+            128 CALL_FUNCTION_KW         1
+
+ 42         130 LOAD_BUILD_CLASS
+            132 LOAD_CONST              16 (<code object QcGeoJSONConverter at 0x0000016F95EEE660, file "json2marks\converters\registry.py", line 41>)
+            134 LOAD_CONST              17 ('QcGeoJSONConverter')
+            136 MAKE_FUNCTION            0
+            138 LOAD_CONST              17 ('QcGeoJSONConverter')
+            140 LOAD_NAME               15 (HisGeoJSONConverter)
+            142 CALL_FUNCTION            3
+            144 CALL_FUNCTION            1
+            146 STORE_NAME              16 (QcGeoJSONConverter)
+
+ 48         148 LOAD_NAME                5 (dataclass)
+            150 LOAD_CONST              12 (True)
+            152 LOAD_CONST              13 (('frozen',))
+            154 CALL_FUNCTION_KW         1
+
+ 49         156 LOAD_BUILD_CLASS
+            158 LOAD_CONST              18 (<code object PhiGeoJSONConverter at 0x0000016F95EEEC90, file "json2marks\converters\registry.py", line 48>)
+            160 LOAD_CONST              19 ('PhiGeoJSONConverter')
+            162 MAKE_FUNCTION            0
+            164 LOAD_CONST              19 ('PhiGeoJSONConverter')
+            166 LOAD_NAME               11 (BaseGeoJSONConverter)
+            168 CALL_FUNCTION            3
+            170 CALL_FUNCTION            1
+            172 STORE_NAME              17 (PhiGeoJSONConverter)
+
+ 66         174 LOAD_CONST              20 ('str')
+            176 LOAD_CONST              21 ('BaseGeoJSONConverter')
+            178 LOAD_CONST              22 (('annotation_type', 'return'))
+            180 BUILD_CONST_KEY_MAP      2
+            182 LOAD_CONST              23 (<code object get_geojson_converter at 0x0000016F95EEE870, file "json2marks\converters\registry.py", line 66>)
+            184 LOAD_CONST              24 ('get_geojson_converter')
+            186 MAKE_FUNCTION            4 (annotations)
+            188 STORE_NAME              18 (get_geojson_converter)
+
+ 79         190 LOAD_CONST              20 ('str')
+            192 LOAD_CONST               8 ('bool')
+            194 LOAD_CONST              25 (('output_path', 'return'))
+            196 BUILD_CONST_KEY_MAP      2
+            198 LOAD_CONST              26 (<code object maybe_reuse_existing_geojson at 0x0000016F95EEEB30, file "json2marks\converters\registry.py", line 79>)
+            200 LOAD_CONST              27 ('maybe_reuse_existing_geojson')
+            202 MAKE_FUNCTION            4 (annotations)
+            204 STORE_NAME              19 (maybe_reuse_existing_geojson)
+            206 LOAD_CONST               2 (None)
+            208 RETURN_VALUE
+
+Disassembly of <code object _looks_like_geojson_dict at 0x0000016F95EFB500, file "json2marks\converters\registry.py", line 19>:
+ 20           0 LOAD_GLOBAL              0 (isinstance)
+              2 LOAD_FAST                0 (data)
+              4 LOAD_GLOBAL              1 (dict)
+              6 CALL_FUNCTION            2
+              8 JUMP_IF_FALSE_OR_POP    22
+             10 LOAD_FAST                0 (data)
+             12 LOAD_METHOD              2 (get)
+             14 LOAD_CONST               1 ('type')
+             16 CALL_METHOD              1
+             18 LOAD_CONST               2 (frozenset({'Feature', 'FeatureCollection'}))
+             20 CONTAINS_OP              0
+        >>   22 RETURN_VALUE
+
+Disassembly of <code object HisGeoJSONConverter at 0x0000016F95EEE9D0, file "json2marks\converters\registry.py", line 23>:
+ 23           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('HisGeoJSONConverter')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 25          10 LOAD_CONST               1 ('his')
+             12 STORE_NAME               3 (source_type)
+             14 LOAD_CONST               2 ('str')
+             16 LOAD_NAME                4 (__annotations__)
+             18 LOAD_CONST               3 ('source_type')
+             20 STORE_SUBSCR
+
+ 27          22 LOAD_CONST              10 ((None,))
+             24 LOAD_CONST               2 ('str')
+             26 LOAD_CONST               5 ('Optional[str]')
+             28 LOAD_CONST               6 ('ConversionResult')
+             30 LOAD_CONST               7 (('input_path', 'output_path', 'return'))
+             32 BUILD_CONST_KEY_MAP      3
+             34 LOAD_CONST               8 (<code object convert at 0x0000016F95EEEA80, file "json2marks\converters\registry.py", line 27>)
+             36 LOAD_CONST               9 ('HisGeoJSONConverter.convert')
+             38 MAKE_FUNCTION            5 (defaults, annotations)
+             40 STORE_NAME               5 (convert)
+             42 LOAD_CONST               4 (None)
+             44 RETURN_VALUE
+
+Disassembly of <code object convert at 0x0000016F95EEEA80, file "json2marks\converters\registry.py", line 27>:
+ 28           0 LOAD_CONST               1 (1)
+              2 LOAD_CONST               2 (('his_to_geojson',))
+              4 IMPORT_NAME              0 (his2geojson)
+              6 IMPORT_FROM              1 (his_to_geojson)
+              8 STORE_FAST               3 (his_to_geojson)
+             10 POP_TOP
+
+ 30          12 LOAD_GLOBAL              2 (os)
+             14 LOAD_ATTR                3 (path)
+             16 LOAD_METHOD              4 (exists)
+             18 LOAD_FAST                1 (input_path)
+             20 CALL_METHOD              1
+             22 POP_JUMP_IF_TRUE        32
+
+ 31          24 LOAD_GLOBAL              5 (FileNotFoundError)
+             26 LOAD_FAST                1 (input_path)
+             28 CALL_FUNCTION            1
+             30 RAISE_VARARGS            1
+
+ 33     >>   32 LOAD_FAST                2 (output_path)
+             34 LOAD_CONST               0 (None)
+             36 IS_OP                    0
+             38 POP_JUMP_IF_FALSE       64
+
+ 34          40 LOAD_GLOBAL              2 (os)
+             42 LOAD_ATTR                3 (path)
+             44 LOAD_METHOD              6 (splitext)
+             46 LOAD_FAST                1 (input_path)
+             48 CALL_METHOD              1
+             50 UNPACK_SEQUENCE          2
+             52 STORE_FAST               4 (base)
+             54 STORE_FAST               5 (_)
+
+ 35          56 LOAD_FAST                4 (base)
+             58 LOAD_CONST               3 ('_q.geojson')
+             60 BINARY_ADD
+             62 STORE_FAST               2 (output_path)
+
+ 37     >>   64 LOAD_FAST                3 (his_to_geojson)
+             66 LOAD_FAST                1 (input_path)
+             68 LOAD_FAST                2 (output_path)
+             70 CALL_FUNCTION            2
+             72 STORE_FAST               6 (out)
+
+ 38          74 LOAD_GLOBAL              7 (ConversionResult)
+             76 LOAD_FAST                1 (input_path)
+             78 LOAD_FAST                6 (out)
+             80 LOAD_CONST               4 (True)
+             82 LOAD_CONST               5 (('input_path', 'output_path', 'converted'))
+             84 CALL_FUNCTION_KW         3
+             86 RETURN_VALUE
+
+Disassembly of <code object QcGeoJSONConverter at 0x0000016F95EEE660, file "json2marks\converters\registry.py", line 41>:
+ 41           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('QcGeoJSONConverter')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 43          10 LOAD_CONST               1 ('QC ROIContainer schema matches HIS; reuse the same conversion.')
+             12 STORE_NAME               3 (__doc__)
+
+ 45          14 LOAD_CONST               2 ('qc')
+             16 STORE_NAME               4 (source_type)
+             18 LOAD_CONST               3 ('str')
+             20 LOAD_NAME                5 (__annotations__)
+             22 LOAD_CONST               4 ('source_type')
+             24 STORE_SUBSCR
+             26 LOAD_CONST               5 (None)
+             28 RETURN_VALUE
+
+Disassembly of <code object PhiGeoJSONConverter at 0x0000016F95EEEC90, file "json2marks\converters\registry.py", line 48>:
+ 48           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('PhiGeoJSONConverter')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 50          10 LOAD_CONST               1 ('phi')
+             12 STORE_NAME               3 (source_type)
+             14 LOAD_CONST               2 ('str')
+             16 LOAD_NAME                4 (__annotations__)
+             18 LOAD_CONST               3 ('source_type')
+             20 STORE_SUBSCR
+
+ 52          22 LOAD_CONST              10 ((None,))
+             24 LOAD_CONST               2 ('str')
+             26 LOAD_CONST               5 ('Optional[str]')
+             28 LOAD_CONST               6 ('ConversionResult')
+             30 LOAD_CONST               7 (('input_path', 'output_path', 'return'))
+             32 BUILD_CONST_KEY_MAP      3
+             34 LOAD_CONST               8 (<code object convert at 0x0000016F95EEE7C0, file "json2marks\converters\registry.py", line 52>)
+             36 LOAD_CONST               9 ('PhiGeoJSONConverter.convert')
+             38 MAKE_FUNCTION            5 (defaults, annotations)
+             40 STORE_NAME               5 (convert)
+             42 LOAD_CONST               4 (None)
+             44 RETURN_VALUE
+
+Disassembly of <code object convert at 0x0000016F95EEE7C0, file "json2marks\converters\registry.py", line 52>:
+ 53           0 LOAD_CONST               1 (1)
+              2 LOAD_CONST               2 (('phi_to_geojson',))
+              4 IMPORT_NAME              0 (phi2geojson)
+              6 IMPORT_FROM              1 (phi_to_geojson)
+              8 STORE_FAST               3 (phi_to_geojson)
+             10 POP_TOP
+
+ 55          12 LOAD_GLOBAL              2 (os)
+             14 LOAD_ATTR                3 (path)
+             16 LOAD_METHOD              4 (exists)
+             18 LOAD_FAST                1 (input_path)
+             20 CALL_METHOD              1
+             22 POP_JUMP_IF_TRUE        32
+
+ 56          24 LOAD_GLOBAL              5 (FileNotFoundError)
+             26 LOAD_FAST                1 (input_path)
+             28 CALL_FUNCTION            1
+             30 RAISE_VARARGS            1
+
+ 58     >>   32 LOAD_FAST                2 (output_path)
+             34 LOAD_CONST               0 (None)
+             36 IS_OP                    0
+             38 POP_JUMP_IF_FALSE       64
+
+ 59          40 LOAD_GLOBAL              2 (os)
+             42 LOAD_ATTR                3 (path)
+             44 LOAD_METHOD              6 (splitext)
+             46 LOAD_FAST                1 (input_path)
+             48 CALL_METHOD              1
+             50 UNPACK_SEQUENCE          2
+             52 STORE_FAST               4 (base)
+             54 STORE_FAST               5 (_)
+
+ 60          56 LOAD_FAST                4 (base)
+             58 LOAD_CONST               3 ('_q.geojson')
+             60 BINARY_ADD
+             62 STORE_FAST               2 (output_path)
+
+ 62     >>   64 LOAD_FAST                3 (phi_to_geojson)
+             66 LOAD_FAST                1 (input_path)
+             68 LOAD_FAST                2 (output_path)
+             70 CALL_FUNCTION            2
+             72 STORE_FAST               6 (out)
+
+ 63          74 LOAD_GLOBAL              7 (ConversionResult)
+             76 LOAD_FAST                1 (input_path)
+             78 LOAD_FAST                6 (out)
+             80 LOAD_CONST               4 (True)
+             82 LOAD_CONST               5 (('input_path', 'output_path', 'converted'))
+             84 CALL_FUNCTION_KW         3
+             86 RETURN_VALUE
+
+Disassembly of <code object get_geojson_converter at 0x0000016F95EEE870, file "json2marks\converters\registry.py", line 66>:
+ 67           0 LOAD_GLOBAL              0 (str)
+              2 LOAD_FAST                0 (annotation_type)
+              4 CALL_FUNCTION            1
+              6 LOAD_METHOD              1 (lower)
+              8 CALL_METHOD              0
+             10 STORE_FAST               1 (t)
+
+ 68          12 LOAD_FAST                1 (t)
+             14 LOAD_CONST               1 ('geojson')
+             16 COMPARE_OP               2 (==)
+             18 POP_JUMP_IF_FALSE       26
+
+ 69          20 LOAD_GLOBAL              2 (PassthroughGeoJSONConverter)
+             22 CALL_FUNCTION            0
+             24 RETURN_VALUE
+
+ 70     >>   26 LOAD_FAST                1 (t)
+             28 LOAD_CONST               2 ('his')
+             30 COMPARE_OP               2 (==)
+             32 POP_JUMP_IF_FALSE       40
+
+ 71          34 LOAD_GLOBAL              3 (HisGeoJSONConverter)
+             36 CALL_FUNCTION            0
+             38 RETURN_VALUE
+
+ 72     >>   40 LOAD_FAST                1 (t)
+             42 LOAD_CONST               3 ('qc')
+             44 COMPARE_OP               2 (==)
+             46 POP_JUMP_IF_FALSE       54
+
+ 73          48 LOAD_GLOBAL              4 (QcGeoJSONConverter)
+             50 CALL_FUNCTION            0
+             52 RETURN_VALUE
+
+ 74     >>   54 LOAD_FAST                1 (t)
+             56 LOAD_CONST               4 ('phi')
+             58 COMPARE_OP               2 (==)
+             60 POP_JUMP_IF_FALSE       68
+
+ 75          62 LOAD_GLOBAL              5 (PhiGeoJSONConverter)
+             64 CALL_FUNCTION            0
+             66 RETURN_VALUE
+
+ 76     >>   68 LOAD_GLOBAL              6 (ValueError)
+             70 LOAD_CONST               5 ('No GeoJSON converter registered for: ')
+             72 LOAD_FAST                0 (annotation_type)
+             74 FORMAT_VALUE             2 (repr)
+             76 BUILD_STRING             2
+             78 CALL_FUNCTION            1
+             80 RAISE_VARARGS            1
+             82 LOAD_CONST               0 (None)
+             84 RETURN_VALUE
+
+Disassembly of <code object maybe_reuse_existing_geojson at 0x0000016F95EEEB30, file "json2marks\converters\registry.py", line 79>:
+ 81           0 LOAD_GLOBAL              0 (os)
+              2 LOAD_ATTR                1 (path)
+              4 LOAD_METHOD              2 (exists)
+              6 LOAD_FAST                0 (output_path)
+              8 CALL_METHOD              1
+             10 POP_JUMP_IF_TRUE        16
+
+ 82          12 LOAD_CONST               1 (False)
+             14 RETURN_VALUE
+
+ 83     >>   16 SETUP_FINALLY           66 (to 84)
+
+ 84          18 LOAD_GLOBAL              3 (open)
+             20 LOAD_FAST                0 (output_path)
+             22 LOAD_CONST               2 ('r')
+             24 LOAD_CONST               3 ('utf-8')
+             26 LOAD_CONST               4 (('encoding',))
+             28 CALL_FUNCTION_KW         3
+             30 SETUP_WITH              26 (to 58)
+             32 STORE_FAST               1 (f)
+
+ 85          34 LOAD_GLOBAL              4 (json)
+             36 LOAD_METHOD              5 (load)
+             38 LOAD_FAST                1 (f)
+             40 CALL_METHOD              1
+             42 STORE_FAST               2 (data)
+             44 POP_BLOCK
+             46 LOAD_CONST               5 (None)
+             48 DUP_TOP
+             50 DUP_TOP
+             52 CALL_FUNCTION            3
+             54 POP_TOP
+             56 JUMP_FORWARD            16 (to 74)
+        >>   58 WITH_EXCEPT_START
+             60 POP_JUMP_IF_TRUE        64
+             62 RERAISE
+        >>   64 POP_TOP
+             66 POP_TOP
+             68 POP_TOP
+             70 POP_EXCEPT
+             72 POP_TOP
+
+ 86     >>   74 LOAD_GLOBAL              6 (_looks_like_geojson_dict)
+             76 LOAD_FAST                2 (data)
+             78 CALL_FUNCTION            1
+             80 POP_BLOCK
+             82 RETURN_VALUE
+
+ 87     >>   84 DUP_TOP
+             86 LOAD_GLOBAL              7 (Exception)
+             88 JUMP_IF_NOT_EXC_MATCH   102
+             90 POP_TOP
+             92 POP_TOP
+             94 POP_TOP
+
+ 88          96 POP_EXCEPT
+             98 LOAD_CONST               1 (False)
+            100 RETURN_VALUE
+        >>  102 RERAISE
+            104 LOAD_CONST               5 (None)
+            106 RETURN_VALUE
+
+
+======================================================================
+  # FUNCTION: _looks_like_geojson_dict(data)
+  # Locals: ('data',)
+  # Constants: [None, 'type', frozenset({'Feature', 'FeatureCollection'})]
+  # Names: ('isinstance', 'dict', 'get')
+
+   20           0 LOAD_GLOBAL              0 (isinstance)
+                2 LOAD_FAST                0 (data)
+                4 LOAD_GLOBAL              1 (dict)
+                6 CALL_FUNCTION            2
+                8 JUMP_IF_FALSE_OR_POP    22
+               10 LOAD_FAST                0 (data)
+               12 LOAD_METHOD              2 (get)
+               14 LOAD_CONST               1 ('type')
+               16 CALL_METHOD              1
+               18 LOAD_CONST               2 (frozenset({'Feature', 'FeatureCollection'}))
+               20 CONTAINS_OP              0
+          >>   22 RETURN_VALUE
+
+
+======================================================================
+  # FUNCTION: HisGeoJSONConverter()
+  # Locals: ()
+  # Constants: ['HisGeoJSONConverter', 'his', 'str', 'source_type', None, 'Optional[str]', 'ConversionResult', ('input_path', 'output_path', 'return'), 'HisGeoJSONConverter.convert', (None,)]
+  # Names: ('__name__', '__module__', '__qualname__', 'source_type', '__annotations__', 'convert')
+
+   23           0 LOAD_NAME                0 (__name__)
+                2 STORE_NAME               1 (__module__)
+                4 LOAD_CONST               0 ('HisGeoJSONConverter')
+                6 STORE_NAME               2 (__qualname__)
+                8 SETUP_ANNOTATIONS
+  
+   25          10 LOAD_CONST               1 ('his')
+               12 STORE_NAME               3 (source_type)
+               14 LOAD_CONST               2 ('str')
+               16 LOAD_NAME                4 (__annotations__)
+               18 LOAD_CONST               3 ('source_type')
+               20 STORE_SUBSCR
+  
+   27          22 LOAD_CONST              10 ((None,))
+               24 LOAD_CONST               2 ('str')
+               26 LOAD_CONST               5 ('Optional[str]')
+               28 LOAD_CONST               6 ('ConversionResult')
+               30 LOAD_CONST               7 (('input_path', 'output_path', 'return'))
+               32 BUILD_CONST_KEY_MAP      3
+               34 LOAD_CONST               8 (<code object convert at 0x0000016F95EEEA80, file "json2marks\converters\registry.py", line 27>)
+               36 LOAD_CONST               9 ('HisGeoJSONConverter.convert')
+               38 MAKE_FUNCTION            5 (defaults, annotations)
+               40 STORE_NAME               5 (convert)
+               42 LOAD_CONST               4 (None)
+               44 RETURN_VALUE
+  
+  Disassembly of <code object convert at 0x0000016F95EEEA80, file "json2marks\converters\registry.py", line 27>:
+   28           0 LOAD_CONST               1 (1)
+                2 LOAD_CONST               2 (('his_to_geojson',))
+                4 IMPORT_NAME              0 (his2geojson)
+                6 IMPORT_FROM              1 (his_to_geojson)
+                8 STORE_FAST               3 (his_to_geojson)
+               10 POP_TOP
+  
+   30          12 LOAD_GLOBAL              2 (os)
+               14 LOAD_ATTR                3 (path)
+               16 LOAD_METHOD              4 (exists)
+               18 LOAD_FAST                1 (input_path)
+               20 CALL_METHOD              1
+               22 POP_JUMP_IF_TRUE        32
+  
+   31          24 LOAD_GLOBAL              5 (FileNotFoundError)
+               26 LOAD_FAST                1 (input_path)
+               28 CALL_FUNCTION            1
+               30 RAISE_VARARGS            1
+  
+   33     >>   32 LOAD_FAST                2 (output_path)
+               34 LOAD_CONST               0 (None)
+               36 IS_OP                    0
+               38 POP_JUMP_IF_FALSE       64
+  
+   34          40 LOAD_GLOBAL              2 (os)
+               42 LOAD_ATTR                3 (path)
+               44 LOAD_METHOD              6 (splitext)
+               46 LOAD_FAST                1 (input_path)
+               48 CALL_METHOD              1
+               50 UNPACK_SEQUENCE          2
+               52 STORE_FAST               4 (base)
+               54 STORE_FAST               5 (_)
+  
+   35          56 LOAD_FAST                4 (base)
+               58 LOAD_CONST               3 ('_q.geojson')
+               60 BINARY_ADD
+               62 STORE_FAST               2 (output_path)
+  
+   37     >>   64 LOAD_FAST                3 (his_to_geojson)
+               66 LOAD_FAST                1 (input_path)
+               68 LOAD_FAST                2 (output_path)
+               70 CALL_FUNCTION            2
+               72 STORE_FAST               6 (out)
+  
+   38          74 LOAD_GLOBAL              7 (ConversionResult)
+               76 LOAD_FAST                1 (input_path)
+               78 LOAD_FAST                6 (out)
+               80 LOAD_CONST               4 (True)
+               82 LOAD_CONST               5 (('input_path', 'output_path', 'converted'))
+               84 CALL_FUNCTION_KW         3
+               86 RETURN_VALUE
+
+
+  ======================================================================
+    # FUNCTION: convert(self, input_path, output_path)
+    # Locals: ('self', 'input_path', 'output_path', 'his_to_geojson', 'base', '_', 'out')
+    # Constants: [None, 1, ('his_to_geojson',), '_q.geojson', True, ('input_path', 'output_path', 'converted')]
+    # Names: ('his2geojson', 'his_to_geojson', 'os', 'path', 'exists', 'FileNotFoundError', 'splitext', 'ConversionResult')
+
+     28           0 LOAD_CONST               1 (1)
+                  2 LOAD_CONST               2 (('his_to_geojson',))
+                  4 IMPORT_NAME              0 (his2geojson)
+                  6 IMPORT_FROM              1 (his_to_geojson)
+                  8 STORE_FAST               3 (his_to_geojson)
+                 10 POP_TOP
+    
+     30          12 LOAD_GLOBAL              2 (os)
+                 14 LOAD_ATTR                3 (path)
+                 16 LOAD_METHOD              4 (exists)
+                 18 LOAD_FAST                1 (input_path)
+                 20 CALL_METHOD              1
+                 22 POP_JUMP_IF_TRUE        32
+    
+     31          24 LOAD_GLOBAL              5 (FileNotFoundError)
+                 26 LOAD_FAST                1 (input_path)
+                 28 CALL_FUNCTION            1
+                 30 RAISE_VARARGS            1
+    
+     33     >>   32 LOAD_FAST                2 (output_path)
+                 34 LOAD_CONST               0 (None)
+                 36 IS_OP                    0
+                 38 POP_JUMP_IF_FALSE       64
+    
+     34          40 LOAD_GLOBAL              2 (os)
+                 42 LOAD_ATTR                3 (path)
+                 44 LOAD_METHOD              6 (splitext)
+                 46 LOAD_FAST                1 (input_path)
+                 48 CALL_METHOD              1
+                 50 UNPACK_SEQUENCE          2
+                 52 STORE_FAST               4 (base)
+                 54 STORE_FAST               5 (_)
+    
+     35          56 LOAD_FAST                4 (base)
+                 58 LOAD_CONST               3 ('_q.geojson')
+                 60 BINARY_ADD
+                 62 STORE_FAST               2 (output_path)
+    
+     37     >>   64 LOAD_FAST                3 (his_to_geojson)
+                 66 LOAD_FAST                1 (input_path)
+                 68 LOAD_FAST                2 (output_path)
+                 70 CALL_FUNCTION            2
+                 72 STORE_FAST               6 (out)
+    
+     38          74 LOAD_GLOBAL              7 (ConversionResult)
+                 76 LOAD_FAST                1 (input_path)
+                 78 LOAD_FAST                6 (out)
+                 80 LOAD_CONST               4 (True)
+                 82 LOAD_CONST               5 (('input_path', 'output_path', 'converted'))
+                 84 CALL_FUNCTION_KW         3
+                 86 RETURN_VALUE
+
+
+======================================================================
+  # FUNCTION: QcGeoJSONConverter()
+  # Locals: ()
+  # Constants: ['QcGeoJSONConverter', 'QC ROIContainer schema matches HIS; reuse the same conversion.', 'qc', 'str', 'source_type', None]
+  # Names: ('__name__', '__module__', '__qualname__', '__doc__', 'source_type', '__annotations__')
+
+   41           0 LOAD_NAME                0 (__name__)
+                2 STORE_NAME               1 (__module__)
+                4 LOAD_CONST               0 ('QcGeoJSONConverter')
+                6 STORE_NAME               2 (__qualname__)
+                8 SETUP_ANNOTATIONS
+  
+   43          10 LOAD_CONST               1 ('QC ROIContainer schema matches HIS; reuse the same conversion.')
+               12 STORE_NAME               3 (__doc__)
+  
+   45          14 LOAD_CONST               2 ('qc')
+               16 STORE_NAME               4 (source_type)
+               18 LOAD_CONST               3 ('str')
+               20 LOAD_NAME                5 (__annotations__)
+               22 LOAD_CONST               4 ('source_type')
+               24 STORE_SUBSCR
+               26 LOAD_CONST               5 (None)
+               28 RETURN_VALUE
+
+
+======================================================================
+  # FUNCTION: PhiGeoJSONConverter()
+  # Locals: ()
+  # Constants: ['PhiGeoJSONConverter', 'phi', 'str', 'source_type', None, 'Optional[str]', 'ConversionResult', ('input_path', 'output_path', 'return'), 'PhiGeoJSONConverter.convert', (None,)]
+  # Names: ('__name__', '__module__', '__qualname__', 'source_type', '__annotations__', 'convert')
+
+   48           0 LOAD_NAME                0 (__name__)
+                2 STORE_NAME               1 (__module__)
+                4 LOAD_CONST               0 ('PhiGeoJSONConverter')
+                6 STORE_NAME               2 (__qualname__)
+                8 SETUP_ANNOTATIONS
+  
+   50          10 LOAD_CONST               1 ('phi')
+               12 STORE_NAME               3 (source_type)
+               14 LOAD_CONST               2 ('str')
+               16 LOAD_NAME                4 (__annotations__)
+               18 LOAD_CONST               3 ('source_type')
+               20 STORE_SUBSCR
+  
+   52          22 LOAD_CONST              10 ((None,))
+               24 LOAD_CONST               2 ('str')
+               26 LOAD_CONST               5 ('Optional[str]')
+               28 LOAD_CONST               6 ('ConversionResult')
+               30 LOAD_CONST               7 (('input_path', 'output_path', 'return'))
+               32 BUILD_CONST_KEY_MAP      3
+               34 LOAD_CONST               8 (<code object convert at 0x0000016F95EEE7C0, file "json2marks\converters\registry.py", line 52>)
+               36 LOAD_CONST               9 ('PhiGeoJSONConverter.convert')
+               38 MAKE_FUNCTION            5 (defaults, annotations)
+               40 STORE_NAME               5 (convert)
+               42 LOAD_CONST               4 (None)
+               44 RETURN_VALUE
+  
+  Disassembly of <code object convert at 0x0000016F95EEE7C0, file "json2marks\converters\registry.py", line 52>:
+   53           0 LOAD_CONST               1 (1)
+                2 LOAD_CONST               2 (('phi_to_geojson',))
+                4 IMPORT_NAME              0 (phi2geojson)
+                6 IMPORT_FROM              1 (phi_to_geojson)
+                8 STORE_FAST               3 (phi_to_geojson)
+               10 POP_TOP
+  
+   55          12 LOAD_GLOBAL              2 (os)
+               14 LOAD_ATTR                3 (path)
+               16 LOAD_METHOD              4 (exists)
+               18 LOAD_FAST                1 (input_path)
+               20 CALL_METHOD              1
+               22 POP_JUMP_IF_TRUE        32
+  
+   56          24 LOAD_GLOBAL              5 (FileNotFoundError)
+               26 LOAD_FAST                1 (input_path)
+               28 CALL_FUNCTION            1
+               30 RAISE_VARARGS            1
+  
+   58     >>   32 LOAD_FAST                2 (output_path)
+               34 LOAD_CONST               0 (None)
+               36 IS_OP                    0
+               38 POP_JUMP_IF_FALSE       64
+  
+   59          40 LOAD_GLOBAL              2 (os)
+               42 LOAD_ATTR                3 (path)
+               44 LOAD_METHOD              6 (splitext)
+               46 LOAD_FAST                1 (input_path)
+               48 CALL_METHOD              1
+               50 UNPACK_SEQUENCE          2
+               52 STORE_FAST               4 (base)
+               54 STORE_FAST               5 (_)
+  
+   60          56 LOAD_FAST                4 (base)
+               58 LOAD_CONST               3 ('_q.geojson')
+               60 BINARY_ADD
+               62 STORE_FAST               2 (output_path)
+  
+   62     >>   64 LOAD_FAST                3 (phi_to_geojson)
+               66 LOAD_FAST                1 (input_path)
+               68 LOAD_FAST                2 (output_path)
+               70 CALL_FUNCTION            2
+               72 STORE_FAST               6 (out)
+  
+   63          74 LOAD_GLOBAL              7 (ConversionResult)
+               76 LOAD_FAST                1 (input_path)
+               78 LOAD_FAST                6 (out)
+               80 LOAD_CONST               4 (True)
+               82 LOAD_CONST               5 (('input_path', 'output_path', 'converted'))
+               84 CALL_FUNCTION_KW         3
+               86 RETURN_VALUE
+
+
+  ======================================================================
+    # FUNCTION: convert(self, input_path, output_path)
+    # Locals: ('self', 'input_path', 'output_path', 'phi_to_geojson', 'base', '_', 'out')
+    # Constants: [None, 1, ('phi_to_geojson',), '_q.geojson', True, ('input_path', 'output_path', 'converted')]
+    # Names: ('phi2geojson', 'phi_to_geojson', 'os', 'path', 'exists', 'FileNotFoundError', 'splitext', 'ConversionResult')
+
+     53           0 LOAD_CONST               1 (1)
+                  2 LOAD_CONST               2 (('phi_to_geojson',))
+                  4 IMPORT_NAME              0 (phi2geojson)
+                  6 IMPORT_FROM              1 (phi_to_geojson)
+                  8 STORE_FAST               3 (phi_to_geojson)
+                 10 POP_TOP
+    
+     55          12 LOAD_GLOBAL              2 (os)
+                 14 LOAD_ATTR                3 (path)
+                 16 LOAD_METHOD              4 (exists)
+                 18 LOAD_FAST                1 (input_path)
+                 20 CALL_METHOD              1
+                 22 POP_JUMP_IF_TRUE        32
+    
+     56          24 LOAD_GLOBAL              5 (FileNotFoundError)
+                 26 LOAD_FAST                1 (input_path)
+                 28 CALL_FUNCTION            1
+                 30 RAISE_VARARGS            1
+    
+     58     >>   32 LOAD_FAST                2 (output_path)
+                 34 LOAD_CONST               0 (None)
+                 36 IS_OP                    0
+                 38 POP_JUMP_IF_FALSE       64
+    
+     59          40 LOAD_GLOBAL              2 (os)
+                 42 LOAD_ATTR                3 (path)
+                 44 LOAD_METHOD              6 (splitext)
+                 46 LOAD_FAST                1 (input_path)
+                 48 CALL_METHOD              1
+                 50 UNPACK_SEQUENCE          2
+                 52 STORE_FAST               4 (base)
+                 54 STORE_FAST               5 (_)
+    
+     60          56 LOAD_FAST                4 (base)
+                 58 LOAD_CONST               3 ('_q.geojson')
+                 60 BINARY_ADD
+                 62 STORE_FAST               2 (output_path)
+    
+     62     >>   64 LOAD_FAST                3 (phi_to_geojson)
+                 66 LOAD_FAST                1 (input_path)
+                 68 LOAD_FAST                2 (output_path)
+                 70 CALL_FUNCTION            2
+                 72 STORE_FAST               6 (out)
+    
+     63          74 LOAD_GLOBAL              7 (ConversionResult)
+                 76 LOAD_FAST                1 (input_path)
+                 78 LOAD_FAST                6 (out)
+                 80 LOAD_CONST               4 (True)
+                 82 LOAD_CONST               5 (('input_path', 'output_path', 'converted'))
+                 84 CALL_FUNCTION_KW         3
+                 86 RETURN_VALUE
+
+
+======================================================================
+  # FUNCTION: get_geojson_converter(annotation_type)
+  # Locals: ('annotation_type', 't')
+  # Constants: [None, 'geojson', 'his', 'qc', 'phi', 'No GeoJSON converter registered for: ']
+  # Names: ('str', 'lower', 'PassthroughGeoJSONConverter', 'HisGeoJSONConverter', 'QcGeoJSONConverter', 'PhiGeoJSONConverter', 'ValueError')
+
+   67           0 LOAD_GLOBAL              0 (str)
+                2 LOAD_FAST                0 (annotation_type)
+                4 CALL_FUNCTION            1
+                6 LOAD_METHOD              1 (lower)
+                8 CALL_METHOD              0
+               10 STORE_FAST               1 (t)
+  
+   68          12 LOAD_FAST                1 (t)
+               14 LOAD_CONST               1 ('geojson')
+               16 COMPARE_OP               2 (==)
+               18 POP_JUMP_IF_FALSE       26
+  
+   69          20 LOAD_GLOBAL              2 (PassthroughGeoJSONConverter)
+               22 CALL_FUNCTION            0
+               24 RETURN_VALUE
+  
+   70     >>   26 LOAD_FAST                1 (t)
+               28 LOAD_CONST               2 ('his')
+               30 COMPARE_OP               2 (==)
+               32 POP_JUMP_IF_FALSE       40
+  
+   71          34 LOAD_GLOBAL              3 (HisGeoJSONConverter)
+               36 CALL_FUNCTION            0
+               38 RETURN_VALUE
+  
+   72     >>   40 LOAD_FAST                1 (t)
+               42 LOAD_CONST               3 ('qc')
+               44 COMPARE_OP               2 (==)
+               46 POP_JUMP_IF_FALSE       54
+  
+   73          48 LOAD_GLOBAL              4 (QcGeoJSONConverter)
+               50 CALL_FUNCTION            0
+               52 RETURN_VALUE
+  
+   74     >>   54 LOAD_FAST                1 (t)
+               56 LOAD_CONST               4 ('phi')
+               58 COMPARE_OP               2 (==)
+               60 POP_JUMP_IF_FALSE       68
+  
+   75          62 LOAD_GLOBAL              5 (PhiGeoJSONConverter)
+               64 CALL_FUNCTION            0
+               66 RETURN_VALUE
+  
+   76     >>   68 LOAD_GLOBAL              6 (ValueError)
+               70 LOAD_CONST               5 ('No GeoJSON converter registered for: ')
+               72 LOAD_FAST                0 (annotation_type)
+               74 FORMAT_VALUE             2 (repr)
+               76 BUILD_STRING             2
+               78 CALL_FUNCTION            1
+               80 RAISE_VARARGS            1
+               82 LOAD_CONST               0 (None)
+               84 RETURN_VALUE
+
+
+======================================================================
+  # FUNCTION: maybe_reuse_existing_geojson(output_path)
+  # Locals: ('output_path', 'f', 'data')
+  # Constants: ['Return True if output_path exists and looks like GeoJSON.', False, 'r', 'utf-8', ('encoding',), None]
+  # Names: ('os', 'path', 'exists', 'open', 'json', 'load', '_looks_like_geojson_dict', 'Exception')
+
+   81           0 LOAD_GLOBAL              0 (os)
+                2 LOAD_ATTR                1 (path)
+                4 LOAD_METHOD              2 (exists)
+                6 LOAD_FAST                0 (output_path)
+                8 CALL_METHOD              1
+               10 POP_JUMP_IF_TRUE        16
+  
+   82          12 LOAD_CONST               1 (False)
+               14 RETURN_VALUE
+  
+   83     >>   16 SETUP_FINALLY           66 (to 84)
+  
+   84          18 LOAD_GLOBAL              3 (open)
+               20 LOAD_FAST                0 (output_path)
+               22 LOAD_CONST               2 ('r')
+               24 LOAD_CONST               3 ('utf-8')
+               26 LOAD_CONST               4 (('encoding',))
+               28 CALL_FUNCTION_KW         3
+               30 SETUP_WITH              26 (to 58)
+               32 STORE_FAST               1 (f)
+  
+   85          34 LOAD_GLOBAL              4 (json)
+               36 LOAD_METHOD              5 (load)
+               38 LOAD_FAST                1 (f)
+               40 CALL_METHOD              1
+               42 STORE_FAST               2 (data)
+               44 POP_BLOCK
+               46 LOAD_CONST               5 (None)
+               48 DUP_TOP
+               50 DUP_TOP
+               52 CALL_FUNCTION            3
+               54 POP_TOP
+               56 JUMP_FORWARD            16 (to 74)
+          >>   58 WITH_EXCEPT_START
+               60 POP_JUMP_IF_TRUE        64
+               62 RERAISE
+          >>   64 POP_TOP
+               66 POP_TOP
+               68 POP_TOP
+               70 POP_EXCEPT
+               72 POP_TOP
+  
+   86     >>   74 LOAD_GLOBAL              6 (_looks_like_geojson_dict)
+               76 LOAD_FAST                2 (data)
+               78 CALL_FUNCTION            1
+               80 POP_BLOCK
+               82 RETURN_VALUE
+  
+   87     >>   84 DUP_TOP
+               86 LOAD_GLOBAL              7 (Exception)
+               88 JUMP_IF_NOT_EXC_MATCH   102
+               90 POP_TOP
+               92 POP_TOP
+               94 POP_TOP
+  
+   88          96 POP_EXCEPT
+               98 LOAD_CONST               1 (False)
+              100 RETURN_VALUE
+          >>  102 RERAISE
+              104 LOAD_CONST               5 (None)
+              106 RETURN_VALUE

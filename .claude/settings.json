@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip --version)",
+      "Bash(py --version)",
+      "Bash(py -m pip --version)",
+      "Read(//c/Users/Sreenesh.Reddy/Desktop/PrintMatch2/**)",
+      "Bash(py -m pip install loguru waitress flask pandas tqdm pillow numpy opencv-python-headless)",
+      "Bash(cp -r tests/current_test/image_matching api/)",
+      "Bash(cp -r tests/current_test/json2marks api/)",
+      "Bash(cp -r tests/current_test/src api/)",
+      "Bash(cp -r tests/current_test/cross_detection api/)",
+      "Bash(py -m pip install scipy matplotlib openslide-python tifffile imutils)",
+      "Bash(py run_api.py)",
+      "Bash(mkdir -p openslide)",
+      "Bash(curl -L -o openslide/openslide-win64-20171122.zip \"https://github.com/openslide/openslide-winbuild/releases/download/v20171122/openslide-win64-20171122.zip\")",
+      "Bash(unzip -o openslide-win64-20171122.zip)",
+      "Bash(py -m pip install networkx)",
+      "Bash(py -m pip install tensorflow)",
+      "Bash(py -0p)",
+      "Bash(py install:*)",
+      "Bash(py -3.12 --version)",
+      "Bash(py -3.12 -m pip install loguru waitress flask pandas tqdm pillow numpy opencv-python-headless scipy matplotlib openslide-python tifffile imutils networkx tensorflow)",
+      "Bash(py -3.12 run_api.py)",
+      "Bash(py -3.12 -m pip install scikit-learn)",
+      "Bash(find /c/Users/Sreenesh.Reddy/Desktop/PrintMatch2/Q-sgh-api -name *.h5 -o -name *.keras -o -name saved_model.pb)",
+      "Read(//c/Users/Sreenesh.Reddy/Desktop/dependensices/**)",
+      "Bash(find /c/Users/Sreenesh.Reddy/Desktop/PrintMatch2/ -name *.h5 -o -name grid_model*)",
+      "Bash(cp -r \"/c/Users/Sreenesh.Reddy/Desktop/PrintMatch2/model/\"* \"/c/Users/Sreenesh.Reddy/Desktop/PrintMatch2/Q-sgh-api/api/models/p_model/\")",
+      "Bash(curl -s http://localhost:5001/alive)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\Sreenesh.Reddy\\Desktop\\PrintMatch2\\Q-sgh-api"
+    ]
+  }
+}

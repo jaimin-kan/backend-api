@@ -1,0 +1,362 @@
+# Full disassembly of: json2marks\converters\base.py
+
+# MODULE: json2marks\converters\base.py
+# Locals: ()
+# Constants: [0, ('annotations',), None, ('ABC', 'abstractmethod'), ('dataclass',), ('Optional',), True, ('frozen',), 'ConversionResult', 'BaseGeoJSONConverter', 'PassthroughGeoJSONConverter']
+# Names: ('__future__', 'annotations', 'os', 'abc', 'ABC', 'abstractmethod', 'dataclasses', 'dataclass', 'typing', 'Optional', 'ConversionResult', 'BaseGeoJSONConverter', 'PassthroughGeoJSONConverter')
+
+  9           0 LOAD_CONST               0 (0)
+              2 LOAD_CONST               1 (('annotations',))
+              4 IMPORT_NAME              0 (__future__)
+              6 IMPORT_FROM              1 (annotations)
+              8 STORE_NAME               1 (annotations)
+             10 POP_TOP
+
+ 11          12 LOAD_CONST               0 (0)
+             14 LOAD_CONST               2 (None)
+             16 IMPORT_NAME              2 (os)
+             18 STORE_NAME               2 (os)
+
+ 12          20 LOAD_CONST               0 (0)
+             22 LOAD_CONST               3 (('ABC', 'abstractmethod'))
+             24 IMPORT_NAME              3 (abc)
+             26 IMPORT_FROM              4 (ABC)
+             28 STORE_NAME               4 (ABC)
+             30 IMPORT_FROM              5 (abstractmethod)
+             32 STORE_NAME               5 (abstractmethod)
+             34 POP_TOP
+
+ 13          36 LOAD_CONST               0 (0)
+             38 LOAD_CONST               4 (('dataclass',))
+             40 IMPORT_NAME              6 (dataclasses)
+             42 IMPORT_FROM              7 (dataclass)
+             44 STORE_NAME               7 (dataclass)
+             46 POP_TOP
+
+ 14          48 LOAD_CONST               0 (0)
+             50 LOAD_CONST               5 (('Optional',))
+             52 IMPORT_NAME              8 (typing)
+             54 IMPORT_FROM              9 (Optional)
+             56 STORE_NAME               9 (Optional)
+             58 POP_TOP
+
+ 17          60 LOAD_NAME                7 (dataclass)
+             62 LOAD_CONST               6 (True)
+             64 LOAD_CONST               7 (('frozen',))
+             66 CALL_FUNCTION_KW         1
+
+ 18          68 LOAD_BUILD_CLASS
+             70 LOAD_CONST               8 (<code object ConversionResult at 0x0000016F95EEEC90, file "json2marks\converters\base.py", line 17>)
+             72 LOAD_CONST               9 ('ConversionResult')
+             74 MAKE_FUNCTION            0
+             76 LOAD_CONST               9 ('ConversionResult')
+             78 CALL_FUNCTION            2
+             80 CALL_FUNCTION            1
+             82 STORE_NAME              10 (ConversionResult)
+
+ 24          84 LOAD_BUILD_CLASS
+             86 LOAD_CONST              10 (<code object BaseGeoJSONConverter at 0x0000016F95EEEB30, file "json2marks\converters\base.py", line 24>)
+             88 LOAD_CONST              11 ('BaseGeoJSONConverter')
+             90 MAKE_FUNCTION            0
+             92 LOAD_CONST              11 ('BaseGeoJSONConverter')
+             94 LOAD_NAME                4 (ABC)
+             96 CALL_FUNCTION            3
+             98 STORE_NAME              11 (BaseGeoJSONConverter)
+
+ 34         100 LOAD_NAME                7 (dataclass)
+            102 LOAD_CONST               6 (True)
+            104 LOAD_CONST               7 (('frozen',))
+            106 CALL_FUNCTION_KW         1
+
+ 35         108 LOAD_BUILD_CLASS
+            110 LOAD_CONST              12 (<code object PassthroughGeoJSONConverter at 0x0000016F95EEE9D0, file "json2marks\converters\base.py", line 34>)
+            112 LOAD_CONST              13 ('PassthroughGeoJSONConverter')
+            114 MAKE_FUNCTION            0
+            116 LOAD_CONST              13 ('PassthroughGeoJSONConverter')
+            118 LOAD_NAME               11 (BaseGeoJSONConverter)
+            120 CALL_FUNCTION            3
+            122 CALL_FUNCTION            1
+            124 STORE_NAME              12 (PassthroughGeoJSONConverter)
+            126 LOAD_CONST               2 (None)
+            128 RETURN_VALUE
+
+Disassembly of <code object ConversionResult at 0x0000016F95EEEC90, file "json2marks\converters\base.py", line 17>:
+ 17           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('ConversionResult')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 19          10 LOAD_CONST               1 ('str')
+             12 LOAD_NAME                3 (__annotations__)
+             14 LOAD_CONST               2 ('input_path')
+             16 STORE_SUBSCR
+
+ 20          18 LOAD_CONST               1 ('str')
+             20 LOAD_NAME                3 (__annotations__)
+             22 LOAD_CONST               3 ('output_path')
+             24 STORE_SUBSCR
+
+ 21          26 LOAD_CONST               4 ('bool')
+             28 LOAD_NAME                3 (__annotations__)
+             30 LOAD_CONST               5 ('converted')
+             32 STORE_SUBSCR
+             34 LOAD_CONST               6 (None)
+             36 RETURN_VALUE
+
+Disassembly of <code object BaseGeoJSONConverter at 0x0000016F95EEEB30, file "json2marks\converters\base.py", line 24>:
+ 24           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('BaseGeoJSONConverter')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 25          10 LOAD_CONST               1 ('Convert an annotation JSON into a GeoJSON FeatureCollection on disk.')
+             12 STORE_NAME               3 (__doc__)
+
+ 27          14 LOAD_CONST               2 ('str')
+             16 LOAD_NAME                4 (__annotations__)
+             18 LOAD_CONST               3 ('source_type')
+             20 STORE_SUBSCR
+
+ 29          22 LOAD_NAME                5 (abstractmethod)
+
+ 30          24 LOAD_CONST              10 ((None,))
+             26 LOAD_CONST               2 ('str')
+             28 LOAD_CONST               5 ('Optional[str]')
+             30 LOAD_CONST               6 ('ConversionResult')
+             32 LOAD_CONST               7 (('input_path', 'output_path', 'return'))
+             34 BUILD_CONST_KEY_MAP      3
+             36 LOAD_CONST               8 (<code object convert at 0x0000016F95EEEBE0, file "json2marks\converters\base.py", line 29>)
+             38 LOAD_CONST               9 ('BaseGeoJSONConverter.convert')
+             40 MAKE_FUNCTION            5 (defaults, annotations)
+             42 CALL_FUNCTION            1
+             44 STORE_NAME               6 (convert)
+             46 LOAD_CONST               4 (None)
+             48 RETURN_VALUE
+
+Disassembly of <code object convert at 0x0000016F95EEEBE0, file "json2marks\converters\base.py", line 29>:
+ 31           0 LOAD_GLOBAL              0 (NotImplementedError)
+              2 RAISE_VARARGS            1
+              4 LOAD_CONST               0 (None)
+              6 RETURN_VALUE
+
+Disassembly of <code object PassthroughGeoJSONConverter at 0x0000016F95EEE9D0, file "json2marks\converters\base.py", line 34>:
+ 34           0 LOAD_NAME                0 (__name__)
+              2 STORE_NAME               1 (__module__)
+              4 LOAD_CONST               0 ('PassthroughGeoJSONConverter')
+              6 STORE_NAME               2 (__qualname__)
+              8 SETUP_ANNOTATIONS
+
+ 36          10 LOAD_CONST               1 ('Converter for already-GeoJSON inputs.')
+             12 STORE_NAME               3 (__doc__)
+
+ 38          14 LOAD_CONST               2 ('geojson')
+             16 STORE_NAME               4 (source_type)
+             18 LOAD_CONST               3 ('str')
+             20 LOAD_NAME                5 (__annotations__)
+             22 LOAD_CONST               4 ('source_type')
+             24 STORE_SUBSCR
+
+ 40          26 LOAD_CONST              11 ((None,))
+             28 LOAD_CONST               3 ('str')
+             30 LOAD_CONST               6 ('Optional[str]')
+             32 LOAD_CONST               7 ('ConversionResult')
+             34 LOAD_CONST               8 (('input_path', 'output_path', 'return'))
+             36 BUILD_CONST_KEY_MAP      3
+             38 LOAD_CONST               9 (<code object convert at 0x0000016F95EEEA80, file "json2marks\converters\base.py", line 40>)
+             40 LOAD_CONST              10 ('PassthroughGeoJSONConverter.convert')
+             42 MAKE_FUNCTION            5 (defaults, annotations)
+             44 STORE_NAME               6 (convert)
+             46 LOAD_CONST               5 (None)
+             48 RETURN_VALUE
+
+Disassembly of <code object convert at 0x0000016F95EEEA80, file "json2marks\converters\base.py", line 40>:
+ 42           0 LOAD_GLOBAL              0 (os)
+              2 LOAD_ATTR                1 (path)
+              4 LOAD_METHOD              2 (exists)
+              6 LOAD_FAST                1 (input_path)
+              8 CALL_METHOD              1
+             10 POP_JUMP_IF_TRUE        20
+
+ 43          12 LOAD_GLOBAL              3 (FileNotFoundError)
+             14 LOAD_FAST                1 (input_path)
+             16 CALL_FUNCTION            1
+             18 RAISE_VARARGS            1
+
+ 44     >>   20 LOAD_GLOBAL              4 (ConversionResult)
+             22 LOAD_FAST                1 (input_path)
+             24 LOAD_FAST                1 (input_path)
+             26 LOAD_CONST               1 (False)
+             28 LOAD_CONST               2 (('input_path', 'output_path', 'converted'))
+             30 CALL_FUNCTION_KW         3
+             32 RETURN_VALUE
+
+
+======================================================================
+  # FUNCTION: ConversionResult()
+  # Locals: ()
+  # Constants: ['ConversionResult', 'str', 'input_path', 'output_path', 'bool', 'converted', None]
+  # Names: ('__name__', '__module__', '__qualname__', '__annotations__')
+
+   17           0 LOAD_NAME                0 (__name__)
+                2 STORE_NAME               1 (__module__)
+                4 LOAD_CONST               0 ('ConversionResult')
+                6 STORE_NAME               2 (__qualname__)
+                8 SETUP_ANNOTATIONS
+  
+   19          10 LOAD_CONST               1 ('str')
+               12 LOAD_NAME                3 (__annotations__)
+               14 LOAD_CONST               2 ('input_path')
+               16 STORE_SUBSCR
+  
+   20          18 LOAD_CONST               1 ('str')
+               20 LOAD_NAME                3 (__annotations__)
+               22 LOAD_CONST               3 ('output_path')
+               24 STORE_SUBSCR
+  
+   21          26 LOAD_CONST               4 ('bool')
+               28 LOAD_NAME                3 (__annotations__)
+               30 LOAD_CONST               5 ('converted')
+               32 STORE_SUBSCR
+               34 LOAD_CONST               6 (None)
+               36 RETURN_VALUE
+
+
+======================================================================
+  # FUNCTION: BaseGeoJSONConverter()
+  # Locals: ()
+  # Constants: ['BaseGeoJSONConverter', 'Convert an annotation JSON into a GeoJSON FeatureCollection on disk.', 'str', 'source_type', None, 'Optional[str]', 'ConversionResult', ('input_path', 'output_path', 'return'), 'BaseGeoJSONConverter.convert', (None,)]
+  # Names: ('__name__', '__module__', '__qualname__', '__doc__', '__annotations__', 'abstractmethod', 'convert')
+
+   24           0 LOAD_NAME                0 (__name__)
+                2 STORE_NAME               1 (__module__)
+                4 LOAD_CONST               0 ('BaseGeoJSONConverter')
+                6 STORE_NAME               2 (__qualname__)
+                8 SETUP_ANNOTATIONS
+  
+   25          10 LOAD_CONST               1 ('Convert an annotation JSON into a GeoJSON FeatureCollection on disk.')
+               12 STORE_NAME               3 (__doc__)
+  
+   27          14 LOAD_CONST               2 ('str')
+               16 LOAD_NAME                4 (__annotations__)
+               18 LOAD_CONST               3 ('source_type')
+               20 STORE_SUBSCR
+  
+   29          22 LOAD_NAME                5 (abstractmethod)
+  
+   30          24 LOAD_CONST              10 ((None,))
+               26 LOAD_CONST               2 ('str')
+               28 LOAD_CONST               5 ('Optional[str]')
+               30 LOAD_CONST               6 ('ConversionResult')
+               32 LOAD_CONST               7 (('input_path', 'output_path', 'return'))
+               34 BUILD_CONST_KEY_MAP      3
+               36 LOAD_CONST               8 (<code object convert at 0x0000016F95EEEBE0, file "json2marks\converters\base.py", line 29>)
+               38 LOAD_CONST               9 ('BaseGeoJSONConverter.convert')
+               40 MAKE_FUNCTION            5 (defaults, annotations)
+               42 CALL_FUNCTION            1
+               44 STORE_NAME               6 (convert)
+               46 LOAD_CONST               4 (None)
+               48 RETURN_VALUE
+  
+  Disassembly of <code object convert at 0x0000016F95EEEBE0, file "json2marks\converters\base.py", line 29>:
+   31           0 LOAD_GLOBAL              0 (NotImplementedError)
+                2 RAISE_VARARGS            1
+                4 LOAD_CONST               0 (None)
+                6 RETURN_VALUE
+
+
+  ======================================================================
+    # FUNCTION: convert(self, input_path, output_path)
+    # Locals: ('self', 'input_path', 'output_path')
+    # Constants: [None]
+    # Names: ('NotImplementedError',)
+
+     31           0 LOAD_GLOBAL              0 (NotImplementedError)
+                  2 RAISE_VARARGS            1
+                  4 LOAD_CONST               0 (None)
+                  6 RETURN_VALUE
+
+
+======================================================================
+  # FUNCTION: PassthroughGeoJSONConverter()
+  # Locals: ()
+  # Constants: ['PassthroughGeoJSONConverter', 'Converter for already-GeoJSON inputs.', 'geojson', 'str', 'source_type', None, 'Optional[str]', 'ConversionResult', ('input_path', 'output_path', 'return'), 'PassthroughGeoJSONConverter.convert', (None,)]
+  # Names: ('__name__', '__module__', '__qualname__', '__doc__', 'source_type', '__annotations__', 'convert')
+
+   34           0 LOAD_NAME                0 (__name__)
+                2 STORE_NAME               1 (__module__)
+                4 LOAD_CONST               0 ('PassthroughGeoJSONConverter')
+                6 STORE_NAME               2 (__qualname__)
+                8 SETUP_ANNOTATIONS
+  
+   36          10 LOAD_CONST               1 ('Converter for already-GeoJSON inputs.')
+               12 STORE_NAME               3 (__doc__)
+  
+   38          14 LOAD_CONST               2 ('geojson')
+               16 STORE_NAME               4 (source_type)
+               18 LOAD_CONST               3 ('str')
+               20 LOAD_NAME                5 (__annotations__)
+               22 LOAD_CONST               4 ('source_type')
+               24 STORE_SUBSCR
+  
+   40          26 LOAD_CONST              11 ((None,))
+               28 LOAD_CONST               3 ('str')
+               30 LOAD_CONST               6 ('Optional[str]')
+               32 LOAD_CONST               7 ('ConversionResult')
+               34 LOAD_CONST               8 (('input_path', 'output_path', 'return'))
+               36 BUILD_CONST_KEY_MAP      3
+               38 LOAD_CONST               9 (<code object convert at 0x0000016F95EEEA80, file "json2marks\converters\base.py", line 40>)
+               40 LOAD_CONST              10 ('PassthroughGeoJSONConverter.convert')
+               42 MAKE_FUNCTION            5 (defaults, annotations)
+               44 STORE_NAME               6 (convert)
+               46 LOAD_CONST               5 (None)
+               48 RETURN_VALUE
+  
+  Disassembly of <code object convert at 0x0000016F95EEEA80, file "json2marks\converters\base.py", line 40>:
+   42           0 LOAD_GLOBAL              0 (os)
+                2 LOAD_ATTR                1 (path)
+                4 LOAD_METHOD              2 (exists)
+                6 LOAD_FAST                1 (input_path)
+                8 CALL_METHOD              1
+               10 POP_JUMP_IF_TRUE        20
+  
+   43          12 LOAD_GLOBAL              3 (FileNotFoundError)
+               14 LOAD_FAST                1 (input_path)
+               16 CALL_FUNCTION            1
+               18 RAISE_VARARGS            1
+  
+   44     >>   20 LOAD_GLOBAL              4 (ConversionResult)
+               22 LOAD_FAST                1 (input_path)
+               24 LOAD_FAST                1 (input_path)
+               26 LOAD_CONST               1 (False)
+               28 LOAD_CONST               2 (('input_path', 'output_path', 'converted'))
+               30 CALL_FUNCTION_KW         3
+               32 RETURN_VALUE
+
+
+  ======================================================================
+    # FUNCTION: convert(self, input_path, output_path)
+    # Locals: ('self', 'input_path', 'output_path')
+    # Constants: [None, False, ('input_path', 'output_path', 'converted')]
+    # Names: ('os', 'path', 'exists', 'FileNotFoundError', 'ConversionResult')
+
+     42           0 LOAD_GLOBAL              0 (os)
+                  2 LOAD_ATTR                1 (path)
+                  4 LOAD_METHOD              2 (exists)
+                  6 LOAD_FAST                1 (input_path)
+                  8 CALL_METHOD              1
+                 10 POP_JUMP_IF_TRUE        20
+    
+     43          12 LOAD_GLOBAL              3 (FileNotFoundError)
+                 14 LOAD_FAST                1 (input_path)
+                 16 CALL_FUNCTION            1
+                 18 RAISE_VARARGS            1
+    
+     44     >>   20 LOAD_GLOBAL              4 (ConversionResult)
+                 22 LOAD_FAST                1 (input_path)
+                 24 LOAD_FAST                1 (input_path)
+                 26 LOAD_CONST               1 (False)
+                 28 LOAD_CONST               2 (('input_path', 'output_path', 'converted'))
+                 30 CALL_FUNCTION_KW         3
+                 32 RETURN_VALUE

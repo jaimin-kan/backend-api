@@ -1,0 +1,46 @@
+**/openslide-win64-20171122
+
+**/model/
+
+*.png
+*.pth
+# Log files
+*.log
+
+# Distribution / packaging 
+.Python build/ 
+dist/ 
+bin/ 
+build/
+*.egg-info/ 
+.installed.cfg 
+*.egg 
+*.manifest 
+*.spec
+
+__pycache__
+*.py[cod]
+*$py.class
+
+# Visual Studio Code # 
+.vscode/* 
+!.vscode/settings.json 
+!.vscode/tasks.json 
+!.vscode/launch.json 
+!.vscode/extensions.json 
+.history
+
+**/venv/
+**/.venv/
+**/build/
+**/dist/
+**/bin/
+**/obj/
+**/models/
+**/openslide-win64-20171122/
+*.pth
+*.png
+*.exe
+*.dll
+*.pdb
+*.zip
