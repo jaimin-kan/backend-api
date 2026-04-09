@@ -8,6 +8,7 @@ logger.add("logs/{time:YYYY-MM-DD}.log",level = 'DEBUG', format = "{time:YYYY-MM
 loguru_format = "<blue>{time:YYYY-MM-DD HH:mm:ss}</blue>|<level>{level:<8}|{file:<25}|{line:<3}></level>{message}"
 logger.add(sys.stdout,level = 'DEBUG', format = loguru_format)
 logger.level("INFO", color="<green>")
+logger.info("@Encora Apr-2026 Decompiled Version")
 ###
 import json
 import time

@@ -114,6 +114,8 @@ def process_item(row,bid):
                     current_template_setting,
                     fiducials=fiducials,
                     template_fiducials=template_fiducials,
+                    geojson_path=geojson_res_path,
+                    layers=row[cae.LAYERS_FIELED],
                 )
                 
                 
