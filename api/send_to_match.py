@@ -70,7 +70,7 @@ def process_item(row,bid):
                 logger.info(f"Loaded and resized target svs saved at {tslide_resized_path}")
                 
                 #get fiducials for the target slide
-                fiducials, rect, template_fiducials = get_fiducials(tslide_resized_path,current_template_setting,sizes,cae.SCAN_TYPES_TO_PROCESS[1])
+                fiducials, rect, template_fiducials, homography = get_fiducials(tslide_resized_path,current_template_setting,sizes,cae.SCAN_TYPES_TO_PROCESS[1])
                 
                 logger.info(f"Matching track id {row['id']} with target {tslide_svs_path}")
                 res_annot_data,(n_w,n_h)=seq_im.warp_annotations(
@@ -114,8 +114,7 @@ def process_item(row,bid):
                     current_template_setting,
                     fiducials=fiducials,
                     template_fiducials=template_fiducials,
-                    geojson_path=geojson_res_path,
-                    layers=row[cae.LAYERS_FIELED],
+                    homography=homography,
                 )
                 
                 
@@ -194,9 +193,10 @@ def get_fiducials(resized_img_path, template_setting, sizes,scan_type):
         raise cae.NoFiducialsFound(resized_img_path)
     logger.info("Found fiducials on the target slide image!")
     template_fiducials=fd.template_cross_centers
+    homography=fd.compute_homography(fiducials)
     rect=fd.get_tissue_search_rect(fiducials, sizes)
     logger.info(f"Calculated tissue search rectangle: {rect}")
-    return fiducials,rect,template_fiducials
+    return fiducials,rect,template_fiducials,homography
 
 def load_svs(path,row,bid,prefix="svs",save=True):
     logger.info(f"Loading and resizing svs file:{path}")

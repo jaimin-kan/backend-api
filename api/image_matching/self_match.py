@@ -1,164 +1,168 @@
-import os
+################################################################
+#################### image_matching (2.1.2) ####################
+################################################################
+
 import numpy as np
 import cv2
 from loguru import logger
- 
- 
-def self_match(org_path, annot_path, template_setting, fiducials=None,
-               template_fiducials=None, mark_crosses=False, rigid=False,
-               geojson_path=None, layers=None):
-    """Warp annotations onto the print template using fiducial-based alignment.
- 
-    The result is a print-ready image: template frame with crosses,
-    black inner area, and white annotation marks.
- 
-    Parameters
-    ----------
-    org_path : str
-        Path to the target slide image (resized).
-    annot_path : str
-        Path to the warped annotation image (colored marks on white bg).
-    template_setting : dict
-        Template configuration with folder, dpi, etc.
-    fiducials : list of (x, y)
-        Detected fiducial positions on the target slide image.
-    template_fiducials : list of (x, y)
-        Corresponding fiducial positions on the template.
-    mark_crosses : bool
-        Whether to draw fiducial markers on the check image.
-    rigid : bool
-        Use affine (rigid) transform instead of homography.
- 
-    Returns
-    -------
-    result : numpy array
-        Print-ready image: template + black bg + white annotations.
-    check_img : numpy array
-        Visual verification: green bg + template + tissue + annotations.
-    """
-    org_img = cv2.imread(org_path)
-    annot_img = cv2.imread(annot_path)
- 
-    if org_img is None:
-        logger.error(f"Failed to read org image: {org_path}")
+
+def self_match(
+    org_path,
+    annot_path,
+    template_setting,
+    fiducials=None,
+    template_fiducials=None,
+    mark_crosses=False,
+    rigid=False,
+    homography=None,
+):
+
+    if fiducials is None:
+        logger.error("Required fiducials not provided.")
         return None, None
+    if template_fiducials is None:
+        logger.error("Required template fiducials not provided.")
+        return None, None
+
+    #match the tslide to the print format
+    template_layer_img = cv2.imread(f"{template_setting['folder']}/template_bg.png", cv2.IMREAD_GRAYSCALE)
+    template_cross_img = cv2.imread(f"{template_setting['folder']}/template.png", cv2.IMREAD_GRAYSCALE)
+
+    logger.info(f"Slide crosses (src_pts) number: {len(fiducials)}")
+    logger.info(f"Template crosses (dst_pts) number: {len(template_fiducials)}")
+
+    # Use pre-computed homography from fiducial_detector (template→slide)
+    # This matches the exe which computes H in fiducial_detector.py
+    if homography is not None:
+        tslide_to_print = homography
+        use_perspective = True
+    elif not rigid:
+        src_pts = np.array(fiducials, dtype=np.float32)
+        dst_pts = np.array(template_fiducials, dtype=np.float32)
+        tslide_to_print, _ = cv2.findHomography(src_pts, dst_pts, method=0)
+        if tslide_to_print is None:
+            logger.error("Homography estimation failed")
+            return None, None
+        use_perspective = True
+    else:
+        src_pts = np.array(fiducials, dtype=np.float32)
+        dst_pts = np.array(template_fiducials, dtype=np.float32)
+        tslide_to_print, _ = cv2.estimateAffine2D(src_pts, dst_pts, method=0)
+        if tslide_to_print is None:
+            logger.error("Affine estimation failed")
+            return None, None
+        use_perspective = False
+
+    # --- Load / binarize annotation mask ---
+    annot_img = cv2.imread(annot_path, cv2.IMREAD_GRAYSCALE)
     if annot_img is None:
         logger.error(f"Failed to read annotation image: {annot_path}")
         return None, None
- 
-    # Load template images
-    folder = template_setting.get('folder', 'm84_v1')
-    template_path = f"{folder}/template.png"
-    template_bg_path = f"{folder}/template_bg.png"
- 
-    if(template_path is None or not os.path.exists(template_path)):
-        logger.error(f"Template image not found: {template_path}")
-        return None, None
-       
- 
-    template_img = cv2.imread(template_path)
-    template_bg = cv2.imread(template_bg_path)
- 
-    if template_img is None:
-        logger.error(f"Failed to read template: {template_path}")
-        return None, None
- 
-    template_h, template_w = template_img.shape[:2]
-    out_size = (template_w, template_h)
- 
-    # Resize annotation to match org if needed
-    if annot_img.shape[:2] != org_img.shape[:2]:
-        annot_img = cv2.resize(annot_img, (org_img.shape[1], org_img.shape[0]),
-                               interpolation=cv2.INTER_AREA)
- 
-    # Compute homography from slide fiducials to template fiducials
-    if (fiducials is not None and template_fiducials is not None
-            and len(fiducials) >= 3 and len(template_fiducials) >= 3):
-        src_pts = np.array(fiducials, dtype=np.float32)
-        dst_pts = np.array(template_fiducials, dtype=np.float32)
- 
-        n_pts = min(len(src_pts), len(dst_pts))
-        src_pts = src_pts[:n_pts]
-        dst_pts = dst_pts[:n_pts]
- 
-        H, _ = cv2.findHomography(src_pts, dst_pts, cv2.RANSAC, 5.0)
-        if H is None:
-            logger.error("Homography estimation failed")
-            return None, None
+
+    _, annot_bin = cv2.threshold(annot_img, 240, 255, cv2.THRESH_BINARY_INV)
+
+    H, W = template_layer_img.shape[:2]
+
+    # Warp annotation mask into template space
+    if use_perspective:
+        # When using pre-computed template→slide homography, use WARP_INVERSE_MAP
+        # so warpPerspective uses the matrix directly as inverse mapping
+        warp_flags = cv2.INTER_NEAREST
+        if homography is not None:
+            warp_flags |= cv2.WARP_INVERSE_MAP
+        final_mask = cv2.warpPerspective(
+            annot_bin,
+            tslide_to_print,
+            (W, H),
+            flags=warp_flags,
+            borderValue=0,
+        )
     else:
-        logger.error("Fiducials required for self_match")
-        return None, None
- 
-    # Warp slide and annotations into template space
-    warped_org = cv2.warpPerspective(org_img, H, out_size)
-    warped_annot = cv2.warpPerspective(annot_img, H, out_size)
- 
-    # --- MAIN RESULT: template + black inner + white annotations ---
-    # Start with template frame (has crosses pattern)
-    result = template_img.copy()
- 
-    # Create inner area mask from template_bg
-    # template_bg: black = inner slide area, white = outer/frame area
-    if template_bg is not None:
-        inner_mask = cv2.cvtColor(template_bg, cv2.COLOR_BGR2GRAY)
-        # Inner area is where template_bg is dark (< 128)
-        inner_mask = (inner_mask < 128).astype(np.uint8) * 255
+        final_mask = cv2.warpAffine(
+            annot_bin,
+            tslide_to_print,
+            (W, H),
+            flags=cv2.INTER_NEAREST,
+            borderValue=0,
+        )
+
+    # Build masks on templates (tolerant black detection)
+    _, black_mask_template1 = cv2.threshold(
+        template_layer_img, 125, 255, cv2.THRESH_BINARY_INV
+    )
+    _, black_mask_template2 = cv2.threshold(
+        template_cross_img, 125, 255, cv2.THRESH_BINARY_INV
+    )
+
+    # Compose overlay in grayscale using bitwise ops
+    # Put white where both the annot mask and template layer are black
+    overlap_mask = cv2.bitwise_and(final_mask, black_mask_template1)
+    overlay1 = cv2.bitwise_or(template_layer_img, overlap_mask)
+
+    # Remove cross marks (zero where template_cross is black)
+    logger.warning(
+        f"overlay1 shape: {overlay1.shape}, black_mask_template2 shape: {black_mask_template2.shape} "
+    )
+    overlay2 = cv2.bitwise_and(overlay1, cv2.bitwise_not(black_mask_template2))
+
+    # --- Visualization blend ---
+    background = cv2.imread(org_path, cv2.IMREAD_COLOR)
+    if background is None:
+        logger.error(f"Failed to read original slide image: {org_path}")
+        return overlay2, None
+
+    if mark_crosses:
+        for (x, y) in np.array(fiducials, dtype=np.float32):
+            background = cv2.circle(
+                background,
+                (int(x), int(y)),
+                radius=1,
+                color=(255, 0, 0),
+                thickness=-1,
+            )
+
+    if use_perspective:
+        bg_warp_flags = cv2.INTER_LINEAR
+        if homography is not None:
+            bg_warp_flags |= cv2.WARP_INVERSE_MAP
+        background_warped = cv2.warpPerspective(
+            background,
+            tslide_to_print,
+            (W, H),
+            flags=bg_warp_flags,
+            borderValue=(0, 0, 0),
+        )
     else:
-        # Fallback: inner area is where template is white
-        template_gray = cv2.cvtColor(template_img, cv2.COLOR_BGR2GRAY)
-        inner_mask = (template_gray > 240).astype(np.uint8) * 255
- 
-    # Make inner area black
-    result[inner_mask > 0] = [0, 0, 0]
- 
-    # Annotation mask from warped_annot — matches exe pipeline exactly:
-    # send_to_match.py renders at full GeoJSON resolution (geojson_path_to_big_image)
-    # → resizes to TARGET_IMG_H with INTER_AREA → passes as annot_path
-    # → we warpPerspective it to template space above (warped_annot)
-    # The exe does the same: full-res render → resize → homography warp → threshold
-    annot_gray = cv2.cvtColor(warped_annot, cv2.COLOR_BGR2GRAY)
-    annot_not_white = (annot_gray < 250).astype(np.uint8) * 255
-    annot_not_black = (annot_gray > 5).astype(np.uint8) * 255
-    has_content = cv2.bitwise_and(annot_not_white, annot_not_black)
-    annot_mask = cv2.bitwise_and(has_content, inner_mask)
- 
-    # Make annotation regions solid white in result
-    result[annot_mask > 0] = [255, 255, 255]
- 
-    # --- CHECK IMAGE ---
-    green_bg = np.full_like(template_img, (0, 255, 0), dtype=np.uint8)
- 
-    overlay = template_img.copy()
- 
-    warped_gray = cv2.cvtColor(warped_org, cv2.COLOR_BGR2GRAY)
-    tissue_present = (warped_gray > 5) & (inner_mask > 0)
-    overlay[tissue_present] = warped_org[tissue_present]
- 
-    if np.any(annot_mask > 0):
-        overlay[annot_mask > 0] = [0, 255, 0]
- 
-    check_img = cv2.addWeighted(green_bg, 0.4, overlay, 0.6, 0)
- 
-    # Full opacity tissue
-    check_img[tissue_present] = warped_org[tissue_present]
- 
-    # Full opacity annotation
-    if np.any(annot_mask > 0):
-        check_img[annot_mask > 0] = [0, 255, 0]
- 
-    # Preserve template borders + black guard bands
-    template_mask = np.any(template_img < 250, axis=2)
-    check_img[template_mask] = template_img[template_mask]
- 
-    if mark_crosses and fiducials:
-        for fid in fiducials:
-            pt = cv2.perspectiveTransform(
-                np.array([[[fid[0], fid[1]]]], dtype=np.float32), H
-            )[0][0]
-            cv2.circle(check_img, (int(pt[0]), int(pt[1])), 10, (0, 0, 255), -1)
- 
-    # Rotate 90° CCW to match expected horizontal/landscape orientation
-    check_img = cv2.rotate(check_img, cv2.ROTATE_90_COUNTERCLOCKWISE)
- 
-    logger.info("self_match completed")
-    return result, check_img
+        background_warped = cv2.warpAffine(
+            background,
+            tslide_to_print,
+            (W, H),
+            flags=cv2.INTER_LINEAR,
+            borderValue=(0, 0, 0),
+        )
+
+    overlay2_bgr = cv2.cvtColor(overlay2, cv2.COLOR_GRAY2BGR)
+
+    # turn white (255,255,255) into green for visibility
+    overlay2_bgr[np.where((overlay2_bgr == [255, 255, 255]).all(axis=2))] = [0, 255, 0]
+
+    alpha = 0.6
+    mask = overlay2 > 0  # boolean mask
+
+    # exclude mask in x axis from ~1%..10% and last ~10%..1%
+    Wmask = mask.shape[1]
+    wall = int(Wmask * 0.01)
+    mask[:, 3 * wall : 10 * wall] = False
+    mask[:, -9 * wall : -3 * wall] = False
+
+    out = background_warped.copy()
+    out[mask] = (
+        background_warped[mask] * (1 - alpha) + overlay2_bgr[mask] * alpha
+    ).astype(np.uint8)
+
+    # zero out where template_cross is black
+    out[black_mask_template2 > 0] = (0, 0, 0)
+
+    added_image = out
+
+    return overlay2, added_image

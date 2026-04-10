@@ -90,6 +90,20 @@ class FiducialDetector:
         letter_dict = cd_utils.list_to_letter_dict(self.template_cross_centers)
         self.template_setting.update(letter_dict)
 
+    def compute_homography(self, fiducials):
+        """Compute template→slide homography matrix (same as exe).
+
+        The exe computes findHomography(template_pts, slide_pts) in
+        fiducial_detector.py and passes the matrix to self_match.
+        """
+        src_pts = np.array(self.template_cross_centers, dtype=np.float32)
+        dst_pts = np.array(fiducials, dtype=np.float32)
+        n = min(len(src_pts), len(dst_pts))
+        H, _ = cv2.findHomography(src_pts[:n], dst_pts[:n], method=0)
+        logger.info(f"Template to slide homography matrix:\n{H}")
+        self.homography = H
+        return H
+
     @staticmethod
     def get_scale(crosses, tl_br_distance=43566):
         """Calculate pixel-to-micrometer scale from cross positions."""

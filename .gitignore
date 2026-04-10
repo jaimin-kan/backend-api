@@ -38,9 +38,16 @@ __pycache__
 **/obj/
 **/models/
 **/openslide-win64-20171122/
+**/vips/
+***/vips/
+*/vips/
+*/openslide/
+**/openslide/
+***/openslide/
 *.pth
 *.png
 *.exe
 *.dll
 *.pdb
 *.zip
+*/claude/
