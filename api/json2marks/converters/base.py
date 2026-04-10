@@ -1,3 +1,7 @@
+############################################################
+#################### json2marks (1.3.1) ####################
+############################################################
+
 from __future__ import annotations
 
 import os
@@ -8,7 +12,6 @@ from typing import Optional
 
 @dataclass(frozen=True)
 class ConversionResult:
-
     input_path: str
     output_path: str
     converted: bool
@@ -28,9 +31,10 @@ class BaseGeoJSONConverter(ABC):
 class PassthroughGeoJSONConverter(BaseGeoJSONConverter):
     """Converter for already-GeoJSON inputs."""
 
-    source_type: str = 'geojson'
+    source_type: str = "geojson"
 
     def convert(self, input_path: str, output_path: Optional[str] = None) -> ConversionResult:
+        # If caller wants a copy, they should do that explicitly.
         if not os.path.exists(input_path):
             raise FileNotFoundError(input_path)
         return ConversionResult(input_path=input_path, output_path=input_path, converted=False)

@@ -59,7 +59,7 @@ def self_match(
         logger.error(f"Failed to read annotation image: {annot_path}")
         return None, None
 
-    _, annot_bin = cv2.threshold(annot_img, 240, 255, cv2.THRESH_BINARY_INV)
+    _, annot_bin = cv2.threshold(annot_img, 125, 255, cv2.THRESH_BINARY)
 
     H, W = template_layer_img.shape[:2]
 

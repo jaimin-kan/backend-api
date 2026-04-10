@@ -1,24 +1,30 @@
+############################################################
+#################### json2marks (1.3.1) ####################
+############################################################
+
+#!/usr/bin/env python3
 import json
 import os
 from typing import Any, Dict, List, Optional
 
 try:
-    from loguru import logger
-except Exception:
+    from loguru import logger  # type: ignore
+except Exception:  # pragma: no cover
     import logging
 
     logger = logging.getLogger(__name__)
     if not logger.handlers:
         _handler = logging.StreamHandler()
-        _handler.setFormatter(logging.Formatter('%(levelname)s | %(message)s'))
+        _handler.setFormatter(logging.Formatter("%(levelname)s | %(message)s"))
         logger.addHandler(_handler)
     logger.setLevel(logging.INFO)
 
 
 def _json_sanitize(value: Any) -> Any:
     """Convert common non-JSON-native types (e.g., numpy scalars) to builtins."""
-    try:
-        import numpy as np
+    # Avoid hard dependency on numpy
+    try:  # pragma: no cover
+        import numpy as np  # type: ignore
 
         if isinstance(value, np.generic):
             return value.item()
@@ -47,50 +53,59 @@ def _close_ring(coords: List[List[float]]) -> List[List[float]]:
 
 
 def _looks_like_polygon(coords: List[List[float]]) -> bool:
-    # Closed ring with at least 4 points
+    # A polygon ring needs >= 4 points (including closure).
+    # If it's already closed and has enough points, treat as polygon.
     if len(coords) >= 4 and _is_ring_closed(coords):
         return True
-
-    # Open ring with at least 3 points - will be closed later
+    # If not closed but has >= 3 unique points, we can close it.
+    # We'll decide to make it polygon unless it was clearly a line in your data.
     if len(coords) >= 3:
+        # If first == last but len<4, it's degenerate anyway; treat as line.
         return True
-
     return False
 
 
 def roi_to_geojson(source_json: Dict[str, Any]) -> Dict[str, Any]:
-    """Convert an ROI JSON structure to a GeoJSON FeatureCollection.
-
-    Supports ROIContainer -> ROIs format used by HIS/QC annotation tools.
-
-    Each ROI is mapped to a Feature with:
-    - Polygon geometry if the coordinates look like a closed or closeable ring
-    - LineString geometry otherwise
-    - Properties include roi_id and label from the source ROI
-
-    Holes in the ROI are included as inner rings of the polygon.
-
-    The output GeoJSON also embeds image metadata (Width, Height,
-    MicronPerPixels, FileName) from the fileContainer section, when present.
     """
-    rois = source_json.get('ROIContainer', {}).get('ROIs', [])
+    Convert ROI JSON (your 'received JSON') -> GeoJSON FeatureCollection.
+
+    Expected input schema:
+      {
+        "fileContainer": {...},
+        "ROIContainer": {
+          "ROIs": [
+            {
+              "Id": "AID:1",
+              "Label": "ROI_1",
+              "ROICoordinate": [[x,y], [x,y], ...],
+              "Holes": [
+                 [[x,y], ...],
+                 ...
+              ]
+            },
+            ...
+          ]
+        }
+      }
+    """
+    rois = source_json.get("ROIContainer", {}).get("ROIs", [])
     features = []
 
     for roi in rois:
-        roi_id = roi.get('Id')
-        label = roi.get('Label')
+        roi_id = roi.get("Id")
+        label = roi.get("Label")
 
-        outer = roi.get('ROICoordinate') or []
-        holes = roi.get('Holes') or []
+        outer = roi.get("ROICoordinate") or []
+        holes = roi.get("Holes") or []
 
-        # Skip empty ROIs
-        if isinstance(outer, list) and len(outer) == 0:
+        # Basic sanity: must be list-of-[x,y]
+        if not isinstance(outer, list) or len(outer) == 0:
             continue
 
-        geom = None
+        geom: Optional[Dict[str, Any]] = None
 
-        # Try to create a polygon
-        if _looks_like_polygon(outer) and len(outer) >= 3:
+        # Decide Polygon vs LineString
+        if _looks_like_polygon(outer) and (len(outer) >= 3):
             outer_ring = _close_ring(outer)
 
             hole_rings = []
@@ -99,92 +114,95 @@ def roi_to_geojson(source_json: Dict[str, Any]) -> Dict[str, Any]:
                     hole_rings.append(_close_ring(h))
 
             geom = {
-                'type': 'Polygon',
-                'coordinates': [outer_ring] + hole_rings,
+                "type": "Polygon",
+                "coordinates": [outer_ring] + hole_rings
             }
         else:
+            # Fallback to LineString
             geom = {
-                'type': 'LineString',
-                'coordinates': outer,
+                "type": "LineString",
+                "coordinates": outer
             }
 
         feature = {
-            'type': 'Feature',
-            'id': label if label is not None else roi_id,
-            'properties': {
-                'roi_id': roi_id,
-                'label': label,
+            "type": "Feature",
+            "id": label if label is not None else roi_id,
+            "properties": {
+                "roi_id": roi_id,
+                "label": label,
             },
-            'geometry': geom,
+            "geometry": geom
         }
-
         features.append(feature)
 
-    fc = source_json.get('fileContainer', {})
-
+    # Optionally include metadata from fileContainer
+    fc = source_json.get("fileContainer", {})
     geojson = {
-        'type': 'FeatureCollection',
-        'features': features,
-        'properties': {
-            'image': {
-                'Width': fc.get('Width'),
-                'Height': fc.get('Height'),
-                'MicronPerPixels': fc.get('MicronPerPixels'),
-                'FileName': fc.get('FileName'),
-            },
-        },
+        "type": "FeatureCollection",
+        "features": features,
+        "properties": {
+            "image": {
+                "Width": fc.get("Width"),
+                "Height": fc.get("Height"),
+                "MicronPerPixels": fc.get("MicronPerPixels"),
+                "FileName": fc.get("FileName"),
+            }
+        }
     }
-
     return geojson
 
 
 def his_to_geojson(input_path: str, output_path: Optional[str] = None) -> str:
-    """Read an HIS/QC ROI JSON file and write a GeoJSON FeatureCollection.
+    """CLI-like entrypoint.
 
-    Returns the output file path.
+    Loads ROI JSON from `input_path`, converts it to GeoJSON, writes it to
+    `output_path` (or `<input>_geojson.geojson` when omitted), and returns the
+    final output path.
     """
-    logger.info(f'Reading ROI JSON: {input_path}')
-
+    logger.info(f"Reading ROI JSON: {input_path}")
     if not os.path.exists(input_path):
-        logger.error(f'Input file not found: {input_path}')
+        logger.error(f"Input file not found: {input_path}")
         raise FileNotFoundError(input_path)
 
-    with open(input_path, 'r', encoding='utf-8') as f:
+    with open(input_path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    roi_count = len(data.get('ROIContainer', {}).get('ROIs', []) or [])
-    logger.info(f'Loaded ROIs: {roi_count}')
+    roi_count = len(data.get("ROIContainer", {}).get("ROIs", []) or [])
+    logger.info(f"Loaded ROIs: {roi_count}")
 
     out = roi_to_geojson(data)
-
-    feature_count = len(out.get('features', []) or [])
-    logger.info(f'Created GeoJSON features: {feature_count}')
+    feature_count = len(out.get("features", []) or [])
+    logger.info(f"Created GeoJSON features: {feature_count}")
 
     if not output_path:
         base, _ = os.path.splitext(input_path)
-        output_path = base + '_q.geojson'
+        output_path = base + "_q.geojson"
 
-    logger.info(f'Writing GeoJSON: {output_path}')
+    logger.info(f"Writing GeoJSON: {output_path}")
 
-    with open(output_path, 'w', encoding='utf-8') as f:
+    with open(output_path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2)
 
-    logger.info('Done')
+    logger.info("Done")
 
     return output_path
 
 
-if __name__ == '__main__':
+
+
+
+if __name__ == "__main__":
+    # Example CLI usage
     import argparse
 
-    p = argparse.ArgumentParser(description='ROI JSON -> GeoJSON converter')
-    p.add_argument('input', help='Input ROI JSON file')
-    p.add_argument('--output', help='Output GeoJSON file (default: <input>_geojson.geojson)')
+    p = argparse.ArgumentParser(description="ROI JSON -> GeoJSON converter")
+    p.add_argument("input", help="Input ROI JSON file")
+    p.add_argument("--output", help="Output GeoJSON file (default: <input>_geojson.geojson)")
     args = p.parse_args()
 
     try:
         output_path = his_to_geojson(args.input, args.output)
-        print(f'Wrote: {output_path}')
+        print(f"Wrote: {output_path}")
     except Exception:
-        logger.exception('Conversion failed')
+        logger.exception("Conversion failed")
         raise

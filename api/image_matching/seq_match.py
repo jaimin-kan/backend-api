@@ -115,14 +115,14 @@ def warp_annotations(annot_p,target_p,geojson_p,scan_types=[None,None],tissue_ar
         )
 
         t_warp0 = __import__("time").perf_counter()
-        logger.info("warp_annotations: warping geojson (non_rigid={})...", False)
+        logger.info("warp_annotations: warping geojson (non_rigid={})...", True)
         warped = anno_slide.warp_geojson_from_to(
             geojson_f=geojson_p,
             to_slide_obj=target_slide,
             src_slide_level=0,
             src_pt_level=0,
             dst_slide_level=0,
-            non_rigid=False,
+            non_rigid=True,
         )
         t_warp1 = __import__("time").perf_counter()
         logger.info("warp_annotations: warp done in {:.2f}s", (t_warp1 - t_warp0))

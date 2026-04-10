@@ -1,5 +1,5 @@
 ############################################################
-#################### json2marks (1.1.1) ####################
+#################### json2marks (1.3.1) ####################
 ############################################################
 
 import os
@@ -24,24 +24,24 @@ def slide_to_scaled_pil_image(slide, target_h=1500):
     level = slide.get_best_level_for_downsample(SCALE_FACTOR)
     whole_slide_image = slide.read_region((0, 0), level, slide.level_dimensions[level])
     whole_slide_image = whole_slide_image.convert("RGB")
-    img = whole_slide_image.resize((new_w, new_h), PIL.Image.Resampling.BILINEAR)
+    img = whole_slide_image.resize((new_w, new_h), PIL.Image.Resampling.LANCZOS)
     return img, large_w, large_h, new_w, new_h
 
 def tiff_slide_to_scaled_pil_image(slide, target_h=1500):
     l_h, l_w, c = slide.shape
     new_w=round(target_h * l_w / l_h)
     new_h = target_h
-    img=cv2.resize(slide, dsize=(new_w, new_h), interpolation=cv2.INTER_CUBIC)
+    img=cv2.resize(slide, dsize=(new_w, new_h), interpolation=cv2.INTER_AREA)
     img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
     pil_image=PIL.Image.fromarray(img)
     return pil_image, l_w, l_h, new_w, new_h
 
 def get_annot_image(path,target_h=1500):
     file_type=path.split('.')[-1].lower()
-    if file_type!="qptiff":
+    if file_type!="qptiff" and file_type!="tif":
         slide = openslide.OpenSlide(path)
         return slide_to_scaled_pil_image(slide, target_h=target_h)
-    elif file_type=="qptiff":
+    elif "tif" in file_type:
         slide = tifffile.imread(path)
         return tiff_slide_to_scaled_pil_image(slide, target_h=target_h)
 
