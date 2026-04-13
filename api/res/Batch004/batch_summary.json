@@ -1,0 +1,15 @@
+{
+  "batch_id": "Batch004",
+  "status": "finished",
+  "elapsed_seconds": 1078.07,
+  "timestamp": "2026-04-13T10:00:11.512436",
+  "items": [
+    {
+      "id": "26651",
+      "check": true,
+      "errors": [],
+      "total_annotations_area": 99966.92428800001,
+      "print_0": "res\\Batch004/26651_0_D112228-041-014-5XTargetScan-2026-02-04_11_21_07.svs.png"
+    }
+  ]
+}

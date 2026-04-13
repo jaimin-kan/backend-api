@@ -1,0 +1,22 @@
+{
+  "batch_id": "batch005",
+  "status": "finished",
+  "elapsed_seconds": 2091.26,
+  "timestamp": "2026-04-10T19:11:09.356085",
+  "items": [
+    {
+      "id": "18825",
+      "check": true,
+      "errors": [],
+      "total_annotations_area": 286300.15912960004,
+      "print_0": "res\\batch005/18825_0_D112232-036-016-5Xtargetscan-2026-02-18_09_25_57.svs.png"
+    },
+    {
+      "id": "27673",
+      "check": true,
+      "errors": [],
+      "total_annotations_area": 99931.46791936,
+      "print_0": "res\\batch005/27673_0_D12228-041-014-5XTargetScan-2026-02-04_11_21_07.svs.png"
+    }
+  ]
+}
