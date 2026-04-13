@@ -95,6 +95,9 @@ _PREFIX_SPLIT_KEYWORDS = [
     "RefScan", "refScan", "refscan",
     "5XTarget", "5xTarget", "5xtarget",
     "Target", "target",
+    "Decoverslipped", "decoverslipped",
+    "Decoverslip", "decoverslip",
+    "Deco", "deco",
     "Group.", "group.",
     "Ref", "ref",
     "Scan", "scan",
@@ -247,7 +250,7 @@ def extract_layers(json_path, json_type="his"):
 # Batch discovery and file matching
 # ============================================
 # Keywords in filename (case-insensitive) that identify 5X target scans.
-_5X_KEYWORDS = ["5xtargetscan", "targetscan", "5xtarget", "target"]
+_5X_KEYWORDS = ["5xtargetscan", "targetscan", "5xtarget", "target", "decoverslipped", "decoverslip", "deco"]
 
 
 def _classify_slide(filepath):
@@ -267,14 +270,28 @@ def normalize_prefix(prefix):
     prefix = re.sub(r"-?5x.*", "", prefix)
     prefix = re.sub(r"-?target.*", "", prefix)
     prefix = re.sub(r"-?ref.*", "", prefix)
+    prefix = re.sub(r"-?deco.*", "", prefix)
     return prefix.strip("-_ ")
+
+
+def _find_subfolder(parent_dir, candidates):
+    """Return path of the first matching subfolder by case-insensitive name match."""
+    if not os.path.isdir(parent_dir):
+        return None
+    cand_lower = [c.lower() for c in candidates]
+    for entry in os.listdir(parent_dir):
+        full = os.path.join(parent_dir, entry)
+        if os.path.isdir(full) and entry.lower() in cand_lower:
+            return full
+    return None
 
 
 def discover_batches(input_folder):
     """Discover valid batch directories under *input_folder*.
 
-    A valid batch is any subdirectory containing at least one slide and one JSON file.
-    Files are auto-classified — no HE/5X/JSON subfolders needed.
+    A valid batch is any subdirectory containing either:
+      - HE/ + TARGET/ (or 5X/) + JSON/ subfolders, OR
+      - slides + JSON files directly (flat layout)
     """
     if not os.path.isdir(input_folder):
         logger.error(f"Input folder does not exist: {input_folder}")
@@ -286,6 +303,23 @@ def discover_batches(input_folder):
         if not os.path.isdir(batch_dir):
             continue
 
+        # Check subfolder layout first
+        he_dir = _find_subfolder(batch_dir, ["HE", "he"])
+        target_dir = _find_subfolder(batch_dir, ["TARGET", "5X", "target", "5x"])
+        json_dir = _find_subfolder(batch_dir, ["JSON", "json"])
+
+        if he_dir and target_dir and json_dir:
+            batches.append({
+                "batch_id": entry,
+                "batch_dir": batch_dir,
+                "he_dir": he_dir,
+                "target_dir": target_dir,
+                "json_dir": json_dir,
+                "layout": "subfolders",
+            })
+            continue
+
+        # Fallback to flat layout
         has_slide = False
         has_json = False
         for f in os.listdir(batch_dir):
@@ -297,39 +331,62 @@ def discover_batches(input_folder):
             if has_slide and has_json:
                 break
 
-        if not (has_slide and has_json):
-            logger.warning(f"Skipping '{entry}': need at least one slide and one JSON file")
-            continue
-
-        batches.append({"batch_id": entry, "batch_dir": batch_dir})
+        if has_slide and has_json:
+            batches.append({"batch_id": entry, "batch_dir": batch_dir, "layout": "flat"})
+        else:
+            logger.warning(
+                f"Skipping '{entry}': need HE/TARGET/JSON subfolders "
+                f"or at least one slide + one JSON file"
+            )
 
     return batches
 
 
-def classify_and_match(batch_dir):
-    """Classify files in a flat batch directory and match by normalized prefix.
+def _collect_files_from_subfolders(he_dir, target_dir, json_dir):
+    """Read files from HE/TARGET/JSON subfolders."""
+    he_files, target_files, json_files = [], [], []
+    for f in sorted(os.listdir(he_dir)):
+        full = os.path.join(he_dir, f)
+        if os.path.isfile(full) and os.path.splitext(f)[1].lower() in SLIDE_EXTENSIONS:
+            he_files.append(full)
+    for f in sorted(os.listdir(target_dir)):
+        full = os.path.join(target_dir, f)
+        if os.path.isfile(full) and os.path.splitext(f)[1].lower() in SLIDE_EXTENSIONS:
+            target_files.append(full)
+    for f in sorted(os.listdir(json_dir)):
+        full = os.path.join(json_dir, f)
+        if os.path.isfile(full) and os.path.splitext(f)[1].lower() in JSON_EXTENSIONS:
+            json_files.append(full)
+    return he_files, target_files, json_files
 
-    Slides are classified by filename keywords:
-        contains "Target" -> 5X target scan
-        everything else   -> HE reference scan
-    JSON/GeoJSON files are identified by extension.
-    """
-    he_files = []
-    target_files = []
-    json_files = []
 
+def _collect_files_flat(batch_dir):
+    """Read files from a flat batch directory, auto-classifying by filename."""
+    he_files, target_files, json_files = [], [], []
     for f in sorted(os.listdir(batch_dir)):
-        full_path = os.path.join(batch_dir, f)
-        if not os.path.isfile(full_path):
+        full = os.path.join(batch_dir, f)
+        if not os.path.isfile(full):
             continue
         ext = os.path.splitext(f)[1].lower()
         if ext in JSON_EXTENSIONS:
-            json_files.append(full_path)
+            json_files.append(full)
         elif ext in SLIDE_EXTENSIONS:
             if _classify_slide(f) == "5x":
-                target_files.append(full_path)
+                target_files.append(full)
             else:
-                he_files.append(full_path)
+                he_files.append(full)
+    return he_files, target_files, json_files
+
+
+def classify_and_match(batch_info):
+    """Collect files (from subfolders or flat) and match by normalized prefix."""
+    if isinstance(batch_info, dict) and batch_info.get("layout") == "subfolders":
+        he_files, target_files, json_files = _collect_files_from_subfolders(
+            batch_info["he_dir"], batch_info["target_dir"], batch_info["json_dir"]
+        )
+    else:
+        batch_dir = batch_info["batch_dir"] if isinstance(batch_info, dict) else batch_info
+        he_files, target_files, json_files = _collect_files_flat(batch_dir)
 
     logger.info(f"  Classified: {len(he_files)} HE, {len(target_files)} 5X, {len(json_files)} JSON")
 
@@ -457,7 +514,7 @@ def process_batch(batch_info, annotation_setting, output_path):
     cae.RES_PATH = output_path
 
     # Classify and match files
-    matched = classify_and_match(batch_info["batch_dir"])
+    matched = classify_and_match(batch_info)
     if not matched:
         logger.error(f"No matched file groups in batch '{batch_id}'")
         return None, cae.Status.Failed
