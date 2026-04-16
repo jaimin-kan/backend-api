@@ -1,5 +1,6 @@
 import os
-os.add_dll_directory(f"{os.getcwd()}\\openslide\\openslide-win64-20171122\\bin")
+if os.name == 'nt':
+    os.add_dll_directory(f"{os.getcwd()}\\openslide\\openslide-win64-20171122\\bin")
 import cv2
 import PIL
 import openslide

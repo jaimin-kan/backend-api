@@ -1,0 +1,24 @@
+version: '3.8'
+services:
+  sgh-api:
+    build: .
+    ports:
+      - "5001:5001"
+    volumes:
+      # Mount slide data directories
+      - ./data/slides:/data/slides
+      # Mount template files
+      - ./api/m84_v1:/app/api/m84_v1:ro
+      - ./api/l25_v2:/app/api/l25_v2:ro
+      - ./api/l25_v3:/app/api/l25_v3:ro
+      - ./api/m1h:/app/api/m1h:ro
+      - ./api/m1l:/app/api/m1l:ro
+      # Mount model files
+      - ./api/models:/app/api/models:ro
+      # Persist output
+      - ./api/res:/app/api/res
+      - ./api/tmp:/app/api/tmp
+      - ./api/logs:/app/api/logs
+    environment:
+      - VIPS_CONCURRENCY=4
+    restart: unless-stopped

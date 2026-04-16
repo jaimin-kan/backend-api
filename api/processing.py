@@ -63,6 +63,32 @@ def clear_batches(df,dic):
     
 def clear_cache():
     shutil.rmtree(cae.TEMP_IMAG_PATH, ignore_errors=True)
+
+# Docker path mapping: converts Windows paths to Linux mount paths
+# Set via environment variable: PATH_MAP=C:\Users\Sreenesh.Reddy\Desktop\SourceCode\input=/data/input
+_path_maps = []
+_path_map_env = os.environ.get('PATH_MAP', '')
+if _path_map_env:
+    for mapping in _path_map_env.split(';'):
+        if '=' in mapping:
+            win_path, linux_path = mapping.split('=', 1)
+            _path_maps.append((win_path.replace('/', '\\'), linux_path))
+            logger.info(f"Path mapping: {win_path} -> {linux_path}")
+
+def convert_path(path):
+    """Convert Windows paths to Docker mount paths if running in Linux container."""
+    if os.name == 'nt' or not _path_maps:
+        return path
+    for win_prefix, linux_prefix in _path_maps:
+        if path.startswith(win_prefix) or path.replace('/', '\\').startswith(win_prefix):
+            converted = path.replace('\\', '/')
+            for wp, lp in _path_maps:
+                wp_forward = wp.replace('\\', '/')
+                if converted.startswith(wp_forward):
+                    converted = converted.replace(wp_forward, lp, 1)
+                    break
+            return converted
+    return path.replace('\\', '/')
     
 # Function to load and display TIFF file information
 def load_tiff(file_path):

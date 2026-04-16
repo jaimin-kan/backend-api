@@ -132,6 +132,13 @@ def post_match():
             b_id=jcontent["batch_id"]
             if b_id in batches_queue:
                 return Response(f"batch id {b_id} already in queue!", 400)
+            # Convert Windows paths to Docker mount paths if needed
+            for item in jcontent["batch"]:
+                for key in ["annotation_img", "json"]:
+                    if key in item and item[key]:
+                        item[key] = pc.convert_path(item[key])
+                if "target_imgs" in item and item["target_imgs"]:
+                    item["target_imgs"] = [pc.convert_path(p) for p in item["target_imgs"]]
             df=pd.DataFrame(jcontent["batch"])
             batches_queue[b_id]=df
             batches_stat.loc[batches_stat.shape[0]] = [b_id, Status.New ]

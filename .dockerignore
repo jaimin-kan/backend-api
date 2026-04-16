@@ -1,0 +1,35 @@
+# Virtual environment
+api/venv/
+**/__pycache__/
+*.pyc
+
+# Windows-specific binaries (replaced by Linux system packages)
+api/openslide/
+api/vips/
+
+# Output/temp files
+api/tmp/
+api/res/
+api/logs/
+api/test_output/
+
+# Build artifacts
+dist/
+bin/
+build/
+*.spec
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+
+# Large test files
+tests/
+*.svs
+*.tiff
+*.tif
+*.ndpi

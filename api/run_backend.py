@@ -22,6 +22,14 @@ Usage:
 """
 
 # ============================================
+# Add libvips to PATH before any pyvips import
+# ============================================
+import os
+_vips_bin = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vips", "vips-dev-8.16", "bin")
+if os.path.isdir(_vips_bin):
+    os.environ["PATH"] = _vips_bin + os.pathsep + os.environ.get("PATH", "")
+
+# ============================================
 # Logging setup (mirrors run_api.py)
 # ============================================
 import sys
@@ -87,6 +95,9 @@ _PREFIX_SPLIT_KEYWORDS = [
     "RefScan", "refScan", "refscan",
     "5XTarget", "5xTarget", "5xtarget",
     "Target", "target",
+    "Decoverslipped", "decoverslipped",
+    "Decoverslip", "decoverslip",
+    "Deco", "deco",
     "Group.", "group.",
     "Ref", "ref",
     "Scan", "scan",
@@ -238,11 +249,49 @@ def extract_layers(json_path, json_type="his"):
 # ============================================
 # Batch discovery and file matching
 # ============================================
+# Keywords in filename (case-insensitive) that identify 5X target scans.
+_5X_KEYWORDS = ["5xtargetscan", "targetscan", "5xtarget", "target", "decoverslipped", "decoverslip", "deco"]
+
+
+def _classify_slide(filepath):
+    """Classify a slide file as '5x' or 'he' based on filename keywords."""
+    name_lower = os.path.basename(filepath).lower()
+    for kw in _5X_KEYWORDS:
+        if kw in name_lower:
+            return "5x"
+    return "he"
+
+
+def normalize_prefix(prefix):
+    """Normalize prefix to improve matching across inconsistent filenames."""
+    prefix = prefix.lower()
+    prefix = prefix.replace("_", "-")
+    prefix = re.sub(r"sample[-]?", "", prefix)
+    prefix = re.sub(r"-?5x.*", "", prefix)
+    prefix = re.sub(r"-?target.*", "", prefix)
+    prefix = re.sub(r"-?ref.*", "", prefix)
+    prefix = re.sub(r"-?deco.*", "", prefix)
+    return prefix.strip("-_ ")
+
+
+def _find_subfolder(parent_dir, candidates):
+    """Return path of the first matching subfolder by case-insensitive name match."""
+    if not os.path.isdir(parent_dir):
+        return None
+    cand_lower = [c.lower() for c in candidates]
+    for entry in os.listdir(parent_dir):
+        full = os.path.join(parent_dir, entry)
+        if os.path.isdir(full) and entry.lower() in cand_lower:
+            return full
+    return None
+
+
 def discover_batches(input_folder):
     """Discover valid batch directories under *input_folder*.
 
-    A valid batch directory contains HE/, TARGET/, and JSON/ subdirectories.
-    Returns a sorted list of dicts with batch metadata.
+    A valid batch is any subdirectory containing either:
+      - HE/ + TARGET/ (or 5X/) + JSON/ subfolders, OR
+      - slides + JSON files directly (flat layout)
     """
     if not os.path.isdir(input_folder):
         logger.error(f"Input folder does not exist: {input_folder}")
@@ -254,59 +303,107 @@ def discover_batches(input_folder):
         if not os.path.isdir(batch_dir):
             continue
 
-        he_dir = os.path.join(batch_dir, "HE")
-        target_dir = os.path.join(batch_dir, "5X")
-        json_dir = os.path.join(batch_dir, "JSON")
+        # Check subfolder layout first
+        he_dir = _find_subfolder(batch_dir, ["HE", "he"])
+        target_dir = _find_subfolder(batch_dir, ["TARGET", "5X", "target", "5x"])
+        json_dir = _find_subfolder(batch_dir, ["JSON", "json"])
 
-        missing = [
-            name
-            for name, path in [("HE", he_dir), ("5X", target_dir), ("JSON", json_dir)]
-            if not os.path.isdir(path)
-        ]
-        if missing:
-            logger.warning(f"Skipping '{entry}': missing subfolder(s) {missing}")
-            continue
-
-        batches.append(
-            {
+        if he_dir and target_dir and json_dir:
+            batches.append({
                 "batch_id": entry,
                 "batch_dir": batch_dir,
                 "he_dir": he_dir,
                 "target_dir": target_dir,
                 "json_dir": json_dir,
-            }
-        )
+                "layout": "subfolders",
+            })
+            continue
+
+        # Fallback to flat layout
+        has_slide = False
+        has_json = False
+        for f in os.listdir(batch_dir):
+            ext = os.path.splitext(f)[1].lower()
+            if ext in SLIDE_EXTENSIONS:
+                has_slide = True
+            if ext in JSON_EXTENSIONS:
+                has_json = True
+            if has_slide and has_json:
+                break
+
+        if has_slide and has_json:
+            batches.append({"batch_id": entry, "batch_dir": batch_dir, "layout": "flat"})
+        else:
+            logger.warning(
+                f"Skipping '{entry}': need HE/TARGET/JSON subfolders "
+                f"or at least one slide + one JSON file"
+            )
 
     return batches
 
 
-def match_files(he_dir, target_dir, json_dir):
-    """Match files across HE/, TARGET/, JSON/ using prefix-based matching.
+def _collect_files_from_subfolders(he_dir, target_dir, json_dir):
+    """Read files from HE/TARGET/JSON subfolders."""
+    he_files, target_files, json_files = [], [], []
+    for f in sorted(os.listdir(he_dir)):
+        full = os.path.join(he_dir, f)
+        if os.path.isfile(full) and os.path.splitext(f)[1].lower() in SLIDE_EXTENSIONS:
+            he_files.append(full)
+    for f in sorted(os.listdir(target_dir)):
+        full = os.path.join(target_dir, f)
+        if os.path.isfile(full) and os.path.splitext(f)[1].lower() in SLIDE_EXTENSIONS:
+            target_files.append(full)
+    for f in sorted(os.listdir(json_dir)):
+        full = os.path.join(json_dir, f)
+        if os.path.isfile(full) and os.path.splitext(f)[1].lower() in JSON_EXTENSIONS:
+            json_files.append(full)
+    return he_files, target_files, json_files
 
-    Returns a list of matched groups, each containing one HE, one JSON,
-    and one or more TARGET files that share the same case-ID prefix.
 
-    When there is exactly one HE and one JSON, all TARGETs are assigned
-    to that single group regardless of prefix.
-    """
-    he_files = find_files(he_dir, SLIDE_EXTENSIONS)
-    target_files = find_files(target_dir, SLIDE_EXTENSIONS)
-    json_files = find_files(json_dir, JSON_EXTENSIONS)
+def _collect_files_flat(batch_dir):
+    """Read files from a flat batch directory, auto-classifying by filename."""
+    he_files, target_files, json_files = [], [], []
+    for f in sorted(os.listdir(batch_dir)):
+        full = os.path.join(batch_dir, f)
+        if not os.path.isfile(full):
+            continue
+        ext = os.path.splitext(f)[1].lower()
+        if ext in JSON_EXTENSIONS:
+            json_files.append(full)
+        elif ext in SLIDE_EXTENSIONS:
+            if _classify_slide(f) == "5x":
+                target_files.append(full)
+            else:
+                he_files.append(full)
+    return he_files, target_files, json_files
+
+
+def classify_and_match(batch_info):
+    """Collect files (from subfolders or flat) and match by normalized prefix."""
+    if isinstance(batch_info, dict) and batch_info.get("layout") == "subfolders":
+        he_files, target_files, json_files = _collect_files_from_subfolders(
+            batch_info["he_dir"], batch_info["target_dir"], batch_info["json_dir"]
+        )
+    else:
+        batch_dir = batch_info["batch_dir"] if isinstance(batch_info, dict) else batch_info
+        he_files, target_files, json_files = _collect_files_flat(batch_dir)
+
+    logger.info(f"  Classified: {len(he_files)} HE, {len(target_files)} 5X, {len(json_files)} JSON")
 
     if not he_files:
-        logger.error(f"No slide files found in {he_dir}")
+        logger.error("No HE reference slides found (slides without 'Target' in name)")
         return []
     if not target_files:
-        logger.error(f"No slide files found in {target_dir}")
+        logger.error("No 5X target slides found (slides with 'Target' in name)")
         return []
     if not json_files:
-        logger.error(f"No annotation files found in {json_dir}")
+        logger.error("No JSON annotation files found")
         return []
 
-    # Prefer .json over .geojson when both exist for same prefix (HIS format default)
+    # Prefer .json over .geojson when both exist for same prefix
     json_files.sort(key=lambda f: (0 if f.endswith(".json") else 1, f))
 
-    # Fast path: single HE + single JSON -> pair with all TARGETs
+    # Fast path: single HE + single JSON -> pair with all targets
     if len(he_files) == 1 and len(json_files) >= 1:
         prefix = extract_prefix(he_files[0])
         return [
@@ -318,44 +415,44 @@ def match_files(he_dir, target_dir, json_dir):
             }
         ]
 
-    # General case: group by prefix
-    he_by_prefix = {}
-    for f in he_files:
-        he_by_prefix.setdefault(extract_prefix(f), []).append(f)
+    # General case: group by normalized prefix
+    def group_files(files):
+        grouped = {}
+        for f in files:
+            raw_prefix = extract_prefix(f)
+            norm = normalize_prefix(raw_prefix)
+            grouped.setdefault(norm, []).append(f)
+        return grouped
 
-    target_by_prefix = {}
-    for f in target_files:
-        target_by_prefix.setdefault(extract_prefix(f), []).append(f)
+    he_map = group_files(he_files)
+    target_map = group_files(target_files)
+    json_map = group_files(json_files)
 
-    json_by_prefix = {}
-    for f in json_files:
-        p = extract_prefix(f)
-        if p not in json_by_prefix:  # keep first (prefers .json over .geojson)
-            json_by_prefix[p] = f
-
-    common = set(he_by_prefix) & set(target_by_prefix) & set(json_by_prefix)
-
+    all_keys = set(he_map) | set(target_map) | set(json_map)
     matched = []
-    for prefix in sorted(common):
-        he_list = he_by_prefix[prefix]
-        if len(he_list) > 1:
-            logger.warning(f"Multiple HE files for prefix '{prefix}', using first: {he_list[0]}")
-        matched.append(
-            {
-                "prefix": prefix,
-                "he_path": he_list[0],
-                "target_paths": target_by_prefix[prefix],
-                "json_path": json_by_prefix[prefix],
-            }
-        )
 
-    # Warn about unmatched prefixes
-    for p in sorted(set(he_by_prefix) - common):
-        logger.warning(f"Unmatched HE prefix '{p}': {he_by_prefix[p]}")
-    for p in sorted(set(target_by_prefix) - common):
-        logger.warning(f"Unmatched TARGET prefix '{p}': {target_by_prefix[p]}")
-    for p in sorted(set(json_by_prefix) - common):
-        logger.warning(f"Unmatched JSON prefix '{p}': {json_by_prefix[p]}")
+    for key in sorted(all_keys):
+        he_list = he_map.get(key, [])
+        target_list = target_map.get(key, [])
+        json_list = json_map.get(key, [])
+
+        if not he_list:
+            logger.warning(f"Skipping '{key}': no HE file")
+            continue
+        if not target_list:
+            logger.warning(f"Skipping '{key}': no 5X target file")
+            continue
+        if not json_list:
+            logger.warning(f"Skipping '{key}': no JSON file")
+            continue
+
+        matched.append({
+            "prefix": key,
+            "he_path": he_list[0],
+            "target_paths": target_list,
+            "json_path": json_list[0],
+        })
+        logger.info(f"  [MATCHED] {key} -> HE:1, 5X:{len(target_list)}, JSON:1")
 
     return matched
 
@@ -416,10 +513,8 @@ def process_batch(batch_info, annotation_setting, output_path):
     # Set output path before processing
     cae.RES_PATH = output_path
 
-    # Match files by prefix
-    matched = match_files(
-        batch_info["he_dir"], batch_info["target_dir"], batch_info["json_dir"]
-    )
+    # Classify and match files
+    matched = classify_and_match(batch_info)
     if not matched:
         logger.error(f"No matched file groups in batch '{batch_id}'")
         return None, cae.Status.Failed

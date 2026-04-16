@@ -124,7 +124,13 @@ def order_Dmat(D):
 
     D = D.copy()
     sq_D = squareform(D)
-    Z = linkage(sq_D, 'single', preserve_input=True)
+    try:
+        Z = linkage(sq_D, 'single', preserve_input=True)
+    except (ValueError, TypeError):
+        # fastcluster compiled against numpy 2.x uses copy=None which fails on numpy 1.x
+        # Fall back to scipy's linkage which works with numpy 1.26.4
+        from scipy.cluster.hierarchy import linkage as scipy_linkage
+        Z = scipy_linkage(sq_D.copy(), 'single')
 
     optimal_Z = optimal_leaf_ordering(Z, sq_D)
     ordered_leaves = leaves_list(optimal_Z)
