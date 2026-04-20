@@ -254,6 +254,40 @@ class OD(ImageProcesser):
         return processed
 
 
+class CLAHEGrayProcessor(ImageProcesser):
+    """CLAHE + grayscale inversion for cross-modal registration.
+
+    Converts both stained and unstained slides to a common representation
+    where tissue appears bright. This is the same approach used by
+    modern-ui's unstained alignment pipeline for VALIS registration.
+    """
+
+    def __init__(self, image, src_f, level, series, *args, **kwargs):
+        super().__init__(image=image, src_f=src_f, level=level,
+                         series=series, *args, **kwargs)
+
+    def create_mask(self, scan_type=None, tissue_area=None):
+        logger.debug(f"Creating mask using {self.__class__.__name__}")
+        _, mask = create_tissue_mask_with_sf(self.src_f, self.image, scan_type=scan_type, tissue_area=tissue_area)
+        return mask
+
+    def process_image(self, clip_limit=3.0, tile_size=8, *args, **kwargs):
+        """CLAHE-enhanced inverted grayscale.
+
+        Tissue appears bright on both H&E and unstained slides after
+        inversion, enabling cross-modal feature matching.
+        """
+        if self.image.ndim == 3:
+            gray = cv2.cvtColor(self.image, cv2.COLOR_RGB2GRAY)
+        else:
+            gray = self.image.copy()
+
+        clahe = cv2.createCLAHE(clipLimit=clip_limit,
+                                tileGridSize=(tile_size, tile_size))
+        enhanced = clahe.apply(gray)
+        return 255 - enhanced
+
+
 class ColorDeconvolver(ImageProcesser):
     def __init__(self, image, src_f, level, series, *args, **kwargs):
         super().__init__(image=image, src_f=src_f, level=level,

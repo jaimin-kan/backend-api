@@ -9,6 +9,7 @@ import processing as pc
 from loguru import logger
 import image_matching.self_match as self_im
 import image_matching.seq_match as seq_im
+import image_matching.unstained_match as unstained_im
 import image_matching.utils as utils_im
 import json2marks.qgeo_annotations as qgeo
 import json2marks.json_read_geo as js_geo
@@ -73,12 +74,23 @@ def process_item(row,bid):
                 fiducials, rect, template_fiducials, homography = get_fiducials(tslide_resized_path,current_template_setting,sizes,cae.SCAN_TYPES_TO_PROCESS[1])
                 
                 logger.info(f"Matching track id {row['id']} with target {tslide_svs_path}")
-                res_annot_data,(n_w,n_h)=seq_im.warp_annotations(
-                    row[cae.ANNOTAION_IMG_PATH_FIELED],
-                    tslide_svs_path,
-                    geojson.geojson_path,
-                    scan_types=cae.SCAN_TYPES_TO_PROCESS,tissue_areas=[None,rect]
-                )
+                scan_type_target = cae.SCAN_TYPES_TO_PROCESS[1] if len(cae.SCAN_TYPES_TO_PROCESS) > 1 else None
+                if scan_type_target and scan_type_target.lower() == "unstained":
+                    logger.info(f"Using unstained (modern-ui per-tissue VALIS) pipeline for target")
+                    res_annot_data,(n_w,n_h)=unstained_im.warp_annotations_unstained(
+                        row[cae.ANNOTAION_IMG_PATH_FIELED],
+                        tslide_svs_path,
+                        geojson.geojson_path,
+                        tissue_areas=[None,rect],
+                        original_json_path=row[cae.JSON_PATH_FIELED],
+                    )
+                else:
+                    res_annot_data,(n_w,n_h)=seq_im.warp_annotations(
+                        row[cae.ANNOTAION_IMG_PATH_FIELED],
+                        tslide_svs_path,
+                        geojson.geojson_path,
+                        scan_types=cae.SCAN_TYPES_TO_PROCESS,tissue_areas=[None,rect]
+                    )
                 if res_annot_data is None:
                     logger.error(f"Failed to match annotations for track id {row['id']} with target {tslide_svs_path}")
                     raise cae.Error(f"Failed to match annotations for track id {row['id']} with target {tslide_svs_path}")

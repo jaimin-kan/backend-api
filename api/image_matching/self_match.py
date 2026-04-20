@@ -141,24 +141,12 @@ def self_match(
             borderValue=(0, 0, 0),
         )
 
-    overlay2_bgr = cv2.cvtColor(overlay2, cv2.COLOR_GRAY2BGR)
+    # Find polygon contours from the ANNOTATION mask only (not overlay2 which includes the template frame)
+    contours, _ = cv2.findContours(overlap_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
 
-    # turn white (255,255,255) into green for visibility
-    overlay2_bgr[np.where((overlay2_bgr == [255, 255, 255]).all(axis=2))] = [0, 255, 0]
-
-    alpha = 0.6
-    mask = overlay2 > 0  # boolean mask
-
-    # exclude mask in x axis from ~1%..10% and last ~10%..1%
-    Wmask = mask.shape[1]
-    wall = int(Wmask * 0.01)
-    mask[:, 3 * wall : 10 * wall] = False
-    mask[:, -9 * wall : -3 * wall] = False
-
+    # Draw 1-pixel blue outline (smooth via anti-aliasing) directly on background
     out = background_warped.copy()
-    out[mask] = (
-        background_warped[mask] * (1 - alpha) + overlay2_bgr[mask] * alpha
-    ).astype(np.uint8)
+    cv2.drawContours(out, list(contours), -1, (255, 0, 0), thickness=1, lineType=cv2.LINE_4)
 
     # zero out where template_cross is black
     out[black_mask_template2 > 0] = (0, 0, 0)

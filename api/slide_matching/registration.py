@@ -2918,8 +2918,14 @@ class SlideRegistrator(object):
 
         temp_mask = 255*filters.apply_hysteresis_threshold(combo_mask, 0.5, self.size-0.5).astype(np.uint8)
         if temp_mask.max() == 0:
-            lt, ht, _  = filters.threshold_multiotsu(combo_mask, 4)
-            temp_mask = 255*filters.apply_hysteresis_threshold(combo_mask, lt, ht).astype(np.uint8)
+            n_unique = len(np.unique(combo_mask))
+            if n_unique > 2:
+                n_classes = min(4, n_unique)
+                thresholds = filters.threshold_multiotsu(combo_mask, n_classes)
+                lt, ht = thresholds[0], thresholds[-1]
+                temp_mask = 255*filters.apply_hysteresis_threshold(combo_mask, lt, ht).astype(np.uint8)
+            else:
+                temp_mask = 255*(combo_mask > 0).astype(np.uint8)
 
         mask = 255*ndimage.binary_fill_holes(temp_mask).astype(np.uint8)
         mask = preprocessing.mask2contours(mask)

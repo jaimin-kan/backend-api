@@ -185,8 +185,8 @@ def tissue_mask_from_svs(
     mpp: float = 0.24641899602641976,
     tile_px: int = DEFAULT_TILE_PX,
     tile_um: int = DEFAULT_TILE_UM,
-    gaussian_sigma: float = 3.0,
-    gaussian_threshold: float = 0.2,
+    gaussian_sigma: float = 1.0,
+    gaussian_threshold: float = 0.05,
     bounds: Optional[Tuple[int, int, int, int]] = None,
     scan_type: str =None,
 ) -> np.ndarray:
@@ -232,8 +232,8 @@ def tissue_mask_from_svs(
     if scan_type is not None:
         logger.info("Scan type provided: {}", scan_type)
         if scan_type.lower() == "unstained":
-            logger.info("Using Gaussian QC for unstained slide")
-            qc_methods = [sfqc.Gaussian(sigma=gaussian_sigma, threshold=gaussian_threshold), SafeOtsu(slide_level=chosen_level, max_thumb_px=max_w_h)]
+            logger.info("Using SafeOtsu QC for unstained slide (Gaussian disabled)")
+            qc_methods = [SafeOtsu(slide_level=chosen_level, max_thumb_px=max_w_h)]
         elif scan_type.lower() == "h&e":
             logger.info("Using SafeOtsu QC for H&E slide")
             qc_methods = [SafeOtsu(slide_level=chosen_level, max_thumb_px=max_w_h)]
